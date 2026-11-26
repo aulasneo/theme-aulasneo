@@ -1,0 +1,208 @@
+<%page expression_filter="h"/>
+<%! from django.utils.translation import gettext as _ %>
+<%inherit file="../main.html" />
+<%namespace name='static' file='../static_content.html'/>
+
+<%block name="pagetitle">${_("Contact")}</%block>
+
+<%
+from babel import Locale
+import pycountry
+
+def get_locale(language_code):
+    try:
+        # Normaliza códigos tipo 'es-419' → 'es'
+        clean_code = language_code.split('-')[0]
+        return Locale.parse(clean_code)
+    except:
+        return Locale.parse('en')  # Fallback
+
+locale = get_locale(LANGUAGE_CODE)
+
+countries = [('global', locale.territories.get('001', 'Global'))] + sorted(
+    [(c.alpha_2, locale.territories.get(c.alpha_2, c.name)) for c in pycountry.countries],
+    key=lambda x: x[1]
+)
+%>
+
+<main id="main" aria-label="Content" tabindex="-1">
+    <script type="text/javascript">
+        /** This section is only needed once per page if manually copying **/
+        if (typeof MauticSDKLoaded == 'undefined') {
+            var MauticSDKLoaded = true;
+            var head            = document.getElementsByTagName('head')[0];
+            var script          = document.createElement('script');
+            script.type         = 'text/javascript';
+            script.src          = 'https://mautic.aulasneo.link/media/js/mautic-form.js';
+            script.onload       = function() {
+                MauticSDK.onLoad();
+            };
+            head.appendChild(script);
+            var MauticDomain = 'https://mautic.aulasneo.link';
+            var MauticLang   = {
+                'submittingMessage': "Please wait..."
+            }
+        }else if (typeof MauticSDK != 'undefined') {
+            MauticSDK.onLoad();
+        }
+    </script>    
+
+<style type="text/css" scoped>
+    @import url(https://fonts.googleapis.com/css?family=Droid+Sans);
+    .mauticform_wrapper { max-width: 600px; margin: 10px auto; font-family: 'Droid Sans', 'Helvetica Neue', 'Arial', 'sans-serif' !important; color: #37302d;}
+    .mauticform-innerform {}
+    .mauticform-post-success {}
+    .mauticform-name { font-weight: bold; font-size: 1.5em; margin-bottom: 3px; }
+    .mauticform-description { margin-top: 2px; margin-bottom: 10px; }
+    .mauticform-error { margin-bottom: 10px; color: red; }
+    .mauticform-message { margin-bottom: 10px;color: green; }
+    .mauticform-row { display: block; margin-bottom: 20px; }
+    .mauticform-label { font-size: 1.1em; display: block; font-weight: bold; margin-bottom: 5px; }
+    .mauticform-row.mauticform-required .mauticform-label:after { color: #e32; content: " *"; display: inline; }
+    .mauticform-helpmessage { display: block; font-size: 0.9em; margin-bottom: 3px; }
+    .mauticform-errormsg { display: block; color: red; margin-top: 2px; }
+    .mauticform-selectbox, .mauticform-input, .mauticform-textarea { width: 100%; padding: 0.5em 0.5em; border: 1px solid #CCC; background: #fff; box-shadow: 0px 0px 0px #fff inset; box-sizing: border-box; }
+    .mauticform-checkboxgrp-row {}
+    .mauticform-checkboxgrp-label { font-weight: normal; }
+    .mauticform-checkboxgrp-checkbox {}
+    .mauticform-radiogrp-row {}
+    .mauticform-radiogrp-label { font-weight: normal; }
+    .mauticform-radiogrp-radio {}
+    .mauticform-button-wrapper .mauticform-button.btn-default { color: #fff;background-color: #4dbfbf;border-color: #4dbfbf;}
+    .mauticform-button-wrapper .mauticform-button { display: inline-block;margin-bottom: 0;font-weight: 600;text-align: center;vertical-align: middle;cursor: pointer;background-image: none;border: 1px solid transparent;white-space: nowrap;padding: 8px 16px;font-size: 18px;line-height: 1.3856;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;}
+    .mauticform-button-wrapper .mauticform-button.btn-default[disabled] { background-color: #ffffff; border-color: #dddddd;}
+</style>
+
+<div class="banner-container-help-center">
+    <img id="banner-image" class="banner-help" src="${static.url('images/HELP-CENTER.jpg')}" />
+    <div class="banner-help-info">
+        <h2 class="banner-help-title">${_("HELP CENTER")}</h2>
+    </div>
+</div>
+
+<div id="mauticform_wrapper_holcimacademycontactform" class="mauticform_wrapper">
+    <form autocomplete="false" role="form" method="post" action="https://mautic.aulasneo.link/form/submit?formId=177"
+        id="mauticform_holcimacademycontactform" data-mautic-form="holcimacademycontactform"
+        enctype="multipart/form-data">
+        <div class="mauticform-error" id="mauticform_holcimacademycontactform_error"></div>
+        <div class="mauticform-message" id="mauticform_holcimacademycontactform_message"></div>
+        <div class="mauticform-innerform">
+
+
+            <div class="mauticform-page-wrapper mauticform-page-1" data-mautic-form-page="1">
+
+                <div class="forms">
+                    <div class="form-l">
+                        <div id="mauticform_holcimacademycontactform_nombre" data-validate="nombre" data-validation-type="text"
+                            class="mauticform-row mauticform-text mauticform-field-1 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_nombre"
+                                for="mauticform_input_holcimacademycontactform_nombre" class="mauticform-label"></label>
+                            <input id="mauticform_input_holcimacademycontactform_nombre" name="mauticform[nombre]" value=""
+                                class="mauticform-input" type="text" placeholder="${_("First Name")}">
+                            <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                        </div>
+
+                        <div id="mauticform_holcimacademycontactform_email" data-validate="email" data-validation-type="email"
+                            class="mauticform-row mauticform-email mauticform-field-2 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_email"
+                                for="mauticform_input_holcimacademycontactform_email" class="mauticform-label"></label>
+                            <input id="mauticform_input_holcimacademycontactform_email" name="mauticform[email]" value=""
+                                class="mauticform-input" type="email" placeholder="${_("E-mail Address")}">
+                            <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                        </div>
+
+                        <div id="mauticform_holcimacademycontactform_main_area_of_interest"
+                            data-validate="main_area_of_interest" data-validation-type="select"
+                            class="mauticform-row mauticform-select mauticform-field-3 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_main_area_of_interest"
+                                for="mauticform_input_holcimacademycontactform_main_area_of_interest"
+                                class="mauticform-label"></label>
+                            <select id="mauticform_input_holcimacademycontactform_main_area_of_interest"
+                                name="mauticform[main_area_of_interest]" value="" class="mauticform-selectbox">
+                                <option value="" disabled selected hidden>${_("Main area of interest")}</option>
+                                <option value="0">${_("Holcim Group")}</option>
+                                <option value="1">${_("Holcim Sustainable Construction Academy")}</option>
+                                <option value="2">${_("External Experts Network")}</option>
+                                <option value="3">${_("Other")}</option>
+                            </select>
+                            <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                        </div>
+                    </div>
+
+                    <div class="form-r">
+                        <div id="mauticform_holcimacademycontactform_last_name" data-validate="last_name"
+                            data-validation-type="text"
+                            class="mauticform-row mauticform-text mauticform-field-4 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_last_name"
+                                for="mauticform_input_holcimacademycontactform_last_name" class="mauticform-label"></label>
+                            <input id="mauticform_input_holcimacademycontactform_last_name" name="mauticform[last_name]"
+                                value="" class="mauticform-input" type="text" placeholder="${_("Last Name")}">
+                            <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                        </div>
+
+                        <div id="mauticform_holcimacademycontactform_country" data-validate="country"
+                            data-validation-type="select"
+                            class="mauticform-row mauticform-select mauticform-field-5 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_country"
+                                for="mauticform_input_holcimacademycontactform_country" class="mauticform-label"></label>
+                            <select id="mauticform_input_holcimacademycontactform_country" name="mauticform[country]" value=""
+                                class="mauticform-selectbox">
+                                <option value="" disabled selected hidden>${_("Country")}</option>
+                                % for code, name in countries:
+                                <option value="${code}">${name}</option>
+                                % endfor
+                            </select>
+                            <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                        </div>
+
+                        <div id="mauticform_holcimacademycontactform_reason_for_enquiry" data-validate="reason_for_enquiry"
+                            data-validation-type="select"
+                            class="mauticform-row mauticform-select mauticform-field-6 mauticform-required">
+                            <label id="mauticform_label_holcimacademycontactform_reason_for_enquiry"
+                                for="mauticform_input_holcimacademycontactform_reason_for_enquiry"
+                                class="mauticform-label"></label>
+                            <select id="mauticform_input_holcimacademycontactform_reason_for_enquiry"
+                                name="mauticform[reason_for_enquiry]" value="" class="mauticform-selectbox">
+                                <option value="" disabled selected hidden>${_("Reason for enquiry")}</option>
+                                <option value="0">${_("Request for face-to-face Holcim Academy, workshops, lunch and learn, etc")}</option>
+                                <option value="1">${_("Technical issues with Holcim Academy platform")}</option>
+                                <option value="2">${_("Content issues with Holcim Academy content")}</option>
+                                <option value="3">${_("Request for Holcim Academy grading reset")}</option>
+                                <option value="4">${_("Seeking information on Holcim's products and solutions")}</option>
+                                <option value="5">${_("Seeking information about Holcim's innovations and R&amp;D")}</option>
+                                <option value="6">${_("Other")}</option>
+                            </select>
+                            <span class="mauticform-errormsg" style="display: none;">This is required.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mauticform_holcimacademycontactform_detalle_su_consulta1" data-validate="detalle_su_consulta1"
+                    data-validation-type="textarea"
+                    class="mauticform-row mauticform-text mauticform-field-7 mauticform-required">
+                    <label id="mauticform_label_holcimacademycontactform_detalle_su_consulta1"
+                        for="mauticform_input_holcimacademycontactform_detalle_su_consulta1"
+                        class="mauticform-label"></label>
+                    <textarea id="mauticform_input_holcimacademycontactform_detalle_su_consulta1"
+                        name="mauticform[detalle_su_consulta1]" class="mauticform-textarea" placeholder="${_("Provide your comments and/or questions")}"></textarea>
+                    <span class="mauticform-errormsg" style="display: none;">${_("This is required.")}</span>
+                </div>
+
+                <div id="mauticform_holcimacademycontactform_submit"
+                    class="mauticform-row mauticform-button-wrapper mauticform-field-8">
+                    <button type="submit" name="mauticform[submit]"
+                        id="mauticform_input_holcimacademycontactform_submit" value=""
+                        class="mauticform-button btn btn-default">${_("Submit")}</button>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" name="mauticform[formId]" id="mauticform_holcimacademycontactform_id" value="177">
+        <input type="hidden" name="mauticform[return]" id="mauticform_holcimacademycontactform_return" value="">
+        <input type="hidden" name="mauticform[formName]" id="mauticform_holcimacademycontactform_name"
+            value="holcimacademycontactform">
+
+    </form>
+</div>
+
+</main>

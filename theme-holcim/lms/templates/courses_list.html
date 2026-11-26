@@ -1,0 +1,180 @@
+<%page expression_filter="h"/>
+<%namespace name='static' file='static_content.html'/>
+<%! from django.utils.translation import gettext as _ %>
+
+<%
+from babel import Locale
+
+# Filtros de idiomas, países y niveles
+language_filters = []
+level_filters = []
+
+for course in courses:
+    language_code = course._original_course.language
+    if language_code and language_code not in language_filters:
+        language_filters.append(language_code)
+
+    level = course._original_course.other_course_settings.get('courseLevel')
+    if level and level not in level_filters:
+        level_filters.append(level)
+
+language_filters = [(code, Locale.parse(code).get_language_name().capitalize()) for code in language_filters]
+level_filters = [(level, level.capitalize()) for level in level_filters]
+%>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const filterLanguage = document.getElementById("filter-language");
+  const filterLevel = document.getElementById("filter-level");
+  const cards = Array.from(document.querySelectorAll(".course-card"));
+  const noCoursesMessage = document.getElementById("no-courses-message");
+  const paginationContainer = document.querySelector(".pagination");
+  const prevBtn = document.getElementById("prev-page");
+  const nextBtn = document.getElementById("next-page");
+
+  let visibleCards = [];
+  let currentPage = 1;
+  const cardsPerPage = 12;
+
+  function showPage(page) {
+    cards.forEach(card => card.style.display = "none");
+    const startIndex = (page - 1) * cardsPerPage;
+    const endIndex = startIndex + cardsPerPage;
+    visibleCards.slice(startIndex, endIndex).forEach(card => card.style.display = "flex");
+  }
+
+  function generatePaginationButtons(totalPages) {
+    paginationContainer.innerHTML = '';
+    const maxVisiblePages = 3;
+    let startPage = Math.max(currentPage - Math.floor(maxVisiblePages / 2), 1);
+    let endPage = startPage + maxVisiblePages - 1;
+
+    if (endPage > totalPages) {
+      endPage = totalPages;
+      startPage = Math.max(endPage - maxVisiblePages + 1, 1);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      const button = document.createElement("button");
+      button.textContent = i;
+      button.classList.add("pagination-btn");
+      if (i === currentPage) button.classList.add("active");
+      button.addEventListener("click", () => {
+        currentPage = i;
+        updatePagination();
+      });
+      paginationContainer.appendChild(button);
+    }
+
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+  }
+
+  function updatePagination() {
+    const totalPages = Math.ceil(visibleCards.length / cardsPerPage);
+    showPage(currentPage);
+    generatePaginationButtons(totalPages);
+  }
+
+  function applyFilters() {
+    const selectedLanguage = filterLanguage.value;
+    const selectedLevel = filterLevel.value;
+
+    visibleCards = [];
+
+    cards.forEach(card => {
+      const hasLanguage = card.classList.contains('lan-' + selectedLanguage);
+      const hasLevel = card.classList.contains('level-' + selectedLevel);
+      const isLanguageValid = selectedLanguage === "All" || hasLanguage;
+      const isLevelValid = selectedLevel === "All" || hasLevel;
+
+      if (isLanguageValid && isLevelValid) {
+        visibleCards.push(card);
+      }
+    });
+
+    noCoursesMessage.style.display = visibleCards.length > 0 ? "none" : "flex";
+    currentPage = 1;
+    updatePagination();
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      updatePagination();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const totalPages = Math.ceil(visibleCards.length / cardsPerPage);
+    if (currentPage < totalPages) {
+      currentPage++;
+      updatePagination();
+    }
+  });
+
+  filterLanguage.addEventListener("change", applyFilters);
+  filterLevel.addEventListener("change", applyFilters);
+
+  filterLanguage.value = "en";
+  applyFilters();
+});
+
+
+</script>
+
+<section class="courses-container">
+  <div class="filters-discovery">${_("Find the right course for you")}</div>
+  <section class="find-courses">
+    <div class="filter-section">
+      <div class="custom-select-wrapper">
+        <div class="title-search">${_("Language:")}</div>
+        <select class="custom-select" id="filter-language">
+          % for code, name in language_filters:
+            <option value="${code}" % if code = 'en': selected % endif >${name}</option>
+          % endfor
+          <option value="All">${_("All")}</option>
+        </select>        
+      </div>
+      <div class="custom-select-wrapper">
+        <div class="title-search">${_("Level:")}</div>
+        <select class="custom-select" id="filter-level">
+          <option value="All">${_("All")}</option>
+          % for code, name in level_filters:
+          <option value="${code}">${name}</option>
+          % endfor
+        </select>
+      </div>
+    </div>
+
+    <div class="courses">
+      <ul class="courses-listing">
+        % for course in courses:
+        <li
+          class="courses-listing-item course-card lan-${course._original_course.language} level-${course._original_course.other_course_settings.get('courseLevel', 'none')}">
+          <%include file="course.html" args="course=course" />
+        </li>
+        % endfor
+      </ul>
+      <div id="no-courses-message" class="no-courses-message" style="display: none;">
+        ${_("No courses found with the selected filters.")}
+      </div>
+      <div class="pagination-container">
+        <div class="pagination-buttons">
+          <button class="prevBtn" id="prev-page">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACq0lEQVR4nM1XyW4TQRBtaaq83EgOQeIChJ/gws6F9Sv4AeAPQAKR7c6JRQSkIC7gOK5yooEoiTjkAwgIDrkipsoyBzg1qradzbE9Y08kntTSuGemX3fNq1dl5/57bGyXC5TcQtIZIJlH1k82wjXpdFRr3HSxL+XGV6zrJJC8RNbfyPILWBeQdRZI7toI16xvkTWxZ4D1eZHk9PCMVV9E1jlk+Qus76OaXHKxh57Pxx4ikstIUrF3LDK2RjbS5eZxZFkHli+wlJzLumfg5AKQfEWWNUfNidSkwPoDSWoulmNuWFR0DFkYSL8PJg/hlfUWaZ+wpkXswcjDyRd8oedz9k0tvCOd9CAqOgYkW6b8Q++bEpHlTxBRzgBKzpvgiit65pCbljLyYdAiUb1xw216zEqOJItA+mL/7MZ22XJw0Glb6aWN9Erds2GWK0ja3GcyBU5umzn0ExSSPDZS4MZZNww2PZrJhIjtLqrT5j49SVlnkVSHJm0DSN8h61TntwOWN71UhyyP8iA1tK12fneCNAaSezsTnXmWh8jqkeUzsj7NNuTOwfWA5b5xpSF+cKTEQPI6mHqvUI8iqm6DepVeXKQzOYrryc6EFXEklX7GkEs6kUpEjWu7k7EvWXJbPU1jIGX+eSIrb1TXq10GYjA7syI+aAFrf7IXeGdaqQLrs64bxSU5FYrEgFMPg6guF0ORqOvk4btqNXJbVspyY63pOLB82yeqHo3AmhXvXBqBlqCWkXW1byMQQM0Ja1cC+Sgnr+m4kaZrfTqg5oSd3MJu38dlhOmkHd7V7CW06otmLCY4K+JWT/s2AJseWykjS+Ed+6YDw9sH1hKFVAsNvSZt95nb09DPhTlSsTy1lCmtJCddboh9yYq41VPzWyT9aCNcs05F3Lie61+Yo8I/4/g5+1QxRfMAAAAASUVORK5CYII="
+              alt="circled-right-2">
+          </button>
+          <div class="pagination"></div>
+          <button class="nextBtn" id="next-page">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACoklEQVR4nM1Xu24TURBdae947Y6kMAUFED6BhoY3Dc+vgA8A/gAqYmJqKh4iIAXRgLE9Y0cLkRNR5AMICIrUsDMrU0C1aK4jsLH36Y3Eka60ujt3j2fumYcd57/H1m6tgsFVQLlvkFeB5L0u+4zScLvhFcePqqXxeT1ZMshPgeQHEH83JGtAsmKQb+qyzyQvgSRQG0Py2EM+WpyxHXlA0gTiX4bktdvls44fmVh7PzIu8jlAbukZjYx+Ix9pf3gQiDcN8UfTCU7m/c2GgtMG+RMQDxwc1jOTGpKvgNx1fD7gFEVLFoCYDMqXdHIbXt4ckSaENSv8yCi59XwtqsTa6Z1qeOfy9F+0ZMEg76jyZ75XJQLxTyuikmEwOKWC89bl2IyXmjL8JvdX25Gn+Z1mBshvDcqTyd2t3ZrmYBFva/1vh4Ak1GtKsnOJzwPKcKLIVCi4psWhqKAA5bgtICgPYo22I1AbtxdeHj/Y0OrjzAFD4QlAEVs44mxQXgHJ8tghfhGruiKex4QdRqV2dfyAb5BvTRvyDSB5mG/xByCJgPjOlMfEt5UrC/H1OYjvphIb5OdJd1NiqJuG+Nn+iItkJUVc9/5saBMHFFbJ72s6obCL4cW/m35U1eTWfpqbFYf1TAWkJxemCohCy5k28dzE2xFMFIUYAHHbkDyaeuF1+IhtEkW8ToHb4zO2SfRkafavGg1yO9rKSmPtyqIh/jwhqphBYKDNu5RBYCSoPpBsJA4CFjis67hiyefxvCuLSppt9JlQKg807Ho/Tk6oTvbCu5GddDzsKA0VnDZx7aeJeW7VrSnDHXtG7zQ1vAnQkcimmh3oJdirPs2xgb5p91BY81RTproeHHZKgx9VNV+1n2q9BZR3uuwzybJL4aVS/8LsF34DOuc6Aq8U/akAAAAASUVORK5CYII="
+              alt="circled-right-2">
+          </button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</section>

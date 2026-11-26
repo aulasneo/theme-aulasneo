@@ -1,0 +1,35 @@
+$static-path: '..' !default;
+
+// Add an image as banner
+
+// $homepage-bg-image: url('#{$static-path}/images/holcim-banner.png');
+
+
+$primary : #1d4370;
+$secondary: #454545;
+
+$brand: #94c12e;
+$success: #178253;
+$info: #04bbf1;
+$danger: #C32D3A;
+$warning: #FFD900;
+$light: #E1DDDB;
+$dark: #273F2F;
+$accent-a: #00BBF9;
+$accent-b: #FFEE88;
+
+
+$font-family-sans-serif: 'Holcim' !default;
+$font-family-title: 'Holcim-Headline';
+$header-sans-serif: 'Holcim', Arial, Helvetica, sans-serif !default;
+
+$monospace: 'Holcim' !default;
+$serif: 'Holcim' !default;
+
+// newer variables/standards
+$f-serif: 'Holcim' !default;
+$f-monospace: 'Holcim' !default;
+
+
+// Initialize the Open edX Bootstrap theme
+@import 'edx-bootstrap/sass/open-edx/theme';

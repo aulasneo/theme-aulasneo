@@ -1,0 +1,16 @@
+{{ course_title }}
+
+{% autoescape off %}{{ formatted_text_message }}{% endautoescape %}
+----
+Copyright 2013 edX, All rights reserved.
+----
+Connect with edX:
+Facebook (http://facebook.com/edxonline)
+Twitter (http://twitter.com/edxonline)
+Google+ (https://plus.google.com/108235383044095082735)
+Meetup (http://www.meetup.com/edX-Communities/)
+----
+This email was automatically sent from {{ platform_name }}.
+You are receiving this email at address {{ email }} because you are enrolled in {{ course_title }}
+(URL: {{ course_url }} ).
+To stop receiving email like this, update your course email settings at {{ email_settings_url }}.

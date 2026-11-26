@@ -1,0 +1,231 @@
+<%page expression_filter="h"/>
+<%! from django.utils.translation import gettext as _ %>
+<%inherit file="../main.html" />
+
+<%block name="pagetitle">${_("Help")}</%block>
+
+<main id="main" aria-label="Content" tabindex="-1">
+    <section class="container about">
+        <h1>
+            <%block name="pageheader">${_("Help")}</%block>
+        </h1>
+        <p>
+            <%block name="pagecontent">
+
+            <style>
+              /* Modern form styling */
+              .zammad-form {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 2.5rem;
+                background: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+                border: 1px solid #e5e7eb;
+                box-sizing: border-box;
+              }
+              
+              .zammad-form h2 {
+                margin-bottom: 1.5rem;
+                text-align: center;
+              }
+              
+              .zammad-form .form-group {
+                margin-bottom: 1.5rem;
+              }
+              
+              .zammad-form input[type="text"],
+              .zammad-form input[type="email"],
+              .zammad-form textarea,
+              .zammad-form select {
+                width: 100%;
+                padding: 0.75rem;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 1rem;
+                transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+                background-color: #ffffff;
+              }
+              
+              .zammad-form input[type="text"]:focus,
+              .zammad-form input[type="email"]:focus,
+              .zammad-form textarea:focus,
+              .zammad-form select:focus {
+                outline: none;
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+              }
+              
+              .zammad-form textarea {
+                min-height: 120px;
+                resize: vertical;
+              }
+              
+              .zammad-form button[type="submit"] {
+                background-color: #3b82f6;
+                color: white;
+                padding: 0.75rem 2rem;
+                border: none;
+                border-radius: 6px;
+                font-size: 1rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background-color 0.15s ease-in-out;
+                width: 100%;
+              }
+              
+              .zammad-form button[type="submit"]:hover {
+                background-color: #2563eb;
+              }
+              
+              .zammad-form button[type="submit"]:active {
+                background-color: #1d4ed8;
+              }
+              
+              .zammad-form input[readonly] {
+                background-color: #f9fafb !important;
+                color: #6b7280;
+                cursor: not-allowed;
+              }
+              
+              /* Trigger button styling */
+              #zammad-feedback-form {
+                background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+                color: black;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.15s ease-in-out;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                display: block;
+                margin: 2rem auto;
+                width: 100%;
+              }
+              
+              #zammad-feedback-form:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+              }
+              
+              #zammad-feedback-form:active {
+                transform: translateY(0);
+              }
+              
+              /* Success message styling */
+              .zammad-form .alert {
+                padding: 1.25rem;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                font-weight: 500;
+                text-align: center;
+              }
+              
+              .zammad-form .alert-success {
+                background-color: #dcfce7;
+                border: 2px solid #16a34a;
+                color: #14532d;
+                font-size: 1rem;
+                line-height: 1.5;
+              }
+              
+              /* Responsive design */
+              @media (max-width: 640px) {
+                .zammad-form {
+                  padding: 1.5rem;
+                  border-radius: 8px;
+                }
+              }
+            </style>
+            
+            <button id="zammad-feedback-form" type="button">Ayuda</button>
+            <script src="https://campus.cap-net.org/zammad-proxy/assets/form/form.js" id="zammad_form_script"></script>
+            
+            <%!
+                # top-level (module) import in Mako
+                import json
+            %>
+            <%
+                # Determine auth status in a way that works whether is_authenticated is a method or a property
+                try:
+                    _is_auth = user.is_authenticated() if callable(getattr(user, "is_authenticated", None)) else bool(getattr(user, "is_authenticated", False))
+                except Exception:
+                    _is_auth = False
+            
+                # Safely JSON-encode values for embedding into JS (will include quotes)
+                _preset_email = json.dumps(getattr(user, "email", "")) if _is_auth and getattr(user, "email", "") else None
+            
+                _full_name = ""
+                if _is_auth:
+                    try:
+                        _full_name = user.profile.name
+                    except Exception:
+                        # if user.profile.name not available or fails, fall back
+                        _full_name = getattr(user, "username", "") or ""
+                _preset_name = json.dumps(_full_name) if _is_auth and _full_name else None
+            %>
+            
+            <script>
+              // Injected from server (JSON-quoted strings or literal null)
+              var PRESET_EMAIL = ${ _preset_email if _preset_email is not None else 'null' | n };
+              var PRESET_NAME  = ${ _preset_name  if _preset_name  is not None else 'null' | n };
+            
+              // Initialize Zammad (inline form)
+              $(function(){
+                $('#zammad-feedback-form').ZammadForm({
+                  messageTitle: 'Feedback Form',
+                  messageSubmit: 'Submit',
+                  messageThankYou: "Thank you for your inquiry (#%s)! We'll contact you as soon as possible.",
+                  modal: false,
+                  noCSS: true
+                });
+              });
+            
+              // Prefill & lock once form DOM appears
+              (function formPrefiller(){
+                if (!PRESET_EMAIL && !PRESET_NAME) return;
+            
+                function tryApply() {
+                  let changed = false;
+            
+                  if (PRESET_EMAIL) {
+                    const emailInput = document.querySelector('.zammad-form input[type="email"], .zammad-form input[name="email"]');
+                    if (emailInput && emailInput.value !== PRESET_EMAIL) {
+                      emailInput.value = PRESET_EMAIL;
+                      emailInput.readOnly = true;
+                      emailInput.style.backgroundColor = '#f9fafb';
+                      emailInput.style.color = '#6b7280';
+                      emailInput.style.cursor = 'not-allowed';
+                      emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+                      changed = true;
+                    }
+                  }
+            
+                  if (PRESET_NAME) {
+                    const nameInput = document.querySelector('.zammad-form input[name="name"]');
+                    if (nameInput && nameInput.value !== PRESET_NAME) {
+                      nameInput.value = PRESET_NAME;
+                      nameInput.readOnly = true;
+                      nameInput.style.backgroundColor = '#f9fafb';
+                      nameInput.style.color = '#6b7280';
+                      nameInput.style.cursor = 'not-allowed';
+                      nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+                      changed = true;
+                    }
+                  }
+            
+                  return changed;
+                }
+            
+                const mo = new MutationObserver(() => { if (tryApply()) mo.disconnect(); });
+                mo.observe(document.body, { childList: true, subtree: true });
+              })();
+            </script>            
+                                    
+            </%block>
+        </p>
+    </section>
+</main>

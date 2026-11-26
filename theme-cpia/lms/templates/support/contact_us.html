@@ -1,0 +1,38 @@
+<%page expression_filter="h"/>
+
+<%!
+from django.urls import reverse
+from django.utils.translation import gettext as _
+
+from openedx.core.djangolib.js_utils import js_escaped_string, dump_js_escaped_json
+%>
+
+<%inherit file="../main.html"/>
+<%namespace file='../main.html' import="login_query"/>
+<%namespace name='static' file='../static_content.html'/>
+
+<%block name="title">
+    <title>
+        ${_("Contact {platform_name} Support").format(platform_name=platform_name)}
+    </title>
+</%block>
+
+<%block name="head_extra">
+    <link type="text/css" rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</%block>
+
+<%block name="body">
+
+    <div id="root" class="container">
+<h3>Para saber más sobre Aulasneo, visítenos en <a href="https://www.aulasneo.com">https://www.aulasneo.com</a></h3>
+<h3>Para obtener ayuda, elija el formato que le resulte más cómodo:</h3>
+<ul>
+<li>Envíenos un email a <a href="mailto:ayuda@aulasneo.com">ayuda@aulasneo.com</a> indicando el mayor detalle posible de su problema</li>
+<li>Presione el signo de pregunta abajo a la derecha de esta página y siga las instrucciones del asistente virtual</li>
+<li>Acceda a nuestro <a href="https://aulasneo.atlassian.net/servicedesk/customer/portal/1">portal de soporte online</a></li>
+</ul>
+<script data-jsd-embedded data-key="256bbe78-d117-4717-8c2f-4c8b96f8ac6b" data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+
+    </div>
+
+</%block>

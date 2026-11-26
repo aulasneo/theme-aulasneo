@@ -1,0 +1,546 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%namespace file='main.html' import="login_query"/>
+<%!
+from django.utils.translation import gettext as _
+from django.urls import reverse
+from django.conf import settings
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<style>
+
+  /* Delete margin and paddings  */
+  .content-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .course-info .safari-wrapper {
+    padding-bottom: 0;
+  }
+</style>
+
+<main id="main" aria-label="Content" tabindex="-1">
+  <section  id="home" class="home">
+    <header>
+      <video 
+        id="background-video"
+        class="background-video"
+        playsinline
+        webkit-playsinline
+        muted
+        autoplay
+        loop
+        preload="auto"
+      >
+        <source src="https://aulasneo-web.s3.sa-east-1.amazonaws.com/holcimacademy/landing_video_holcim.mp4" type="video/mp4">
+      </video>
+
+      <div class="home-banner-info">
+        <h2 class="home-banner-title">${_('WELCOME TO')}</h2>
+        <h2 class="home-banner-title">${_('THE HOLCIM SUSTAINABLE CONSTRUCTION ACADEMY')}</h2>
+        <p class="home-banner-description">${_('Explore CPD-certified courses on low-carbon, circular and')}
+        ${_('regenerative design concepts developed with top global institutions and architecture firms.')}</p>
+        <div class="buttons-container">
+          <a class="enroll-button" href="${settings.AUTHN_MICROFRONTEND_URL}/register${login_query()}">${_('Enroll for free')}</a>
+          <a class="sign-in-button" href="${settings.AUTHN_MICROFRONTEND_URL}/login${login_query()}">${_('Sign in')}</a>
+        </div>
+      </div>
+    </header>
+  </section>
+</main>
+
+<!-- <div class="logo-center">
+  <img class="logo-1" src="${static.url('images/home-banner-logo-1.png')}" />
+</div> -->
+
+<section id="menu">
+  <div class="banner-footer">
+    <div class="banner-footer-section" data-target="courses">
+      <div class="banner-footer-title">${_('FIND YOUR COURSE')}</div>
+      <div class="banner-footer-description">${_('Covering a wide range of sustainable construction topics, explore these flexible-learning courses')}</div>
+        <button class="arrow-scroll" id="arrow-scroll">
+          <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC10lEQVR4nM1XO28TQRA+6Xb86EgKI9EA4SfQ0PCmAQK/gj/A4xeAEMImpqaCIAJSEA2Y+GaccBAlEUV+AAFBkRZxMydTQHVo1ge2se9lOYiRRlrN7s53Mzuvc5z/nrZ2qyUMLgHKPYO8BCTvlO0apeF64bzjR5Wp4ZU7MmeQHwPJdyD+ZkiWgWTBIF9VtmuS50AS6BlD8qiMfHhyxJWoDCRNIP5pSF66Hp92/Mgknvcj4yKfAeSW3lHPqI5ioKvd/UC8aYg/mHZwvOg3GwpOGuSPQLzhYLeWG9SQfAFkz/F5nzMptWQGiMmgfM4Gt+7lzR5oilvzkh8ZBbeWL0elxHP6purePJYC8RXlTPCWzBjkHY38sfsaiUD8wwZRDgKSB8p5zhoMTmjAldfkyJhNTRl+lUdRUWB7Hvm1QVkclm7tVjUH81o7CbBLfBZQukNFpkTBZS0ORQKqKLCzHYEWGbcTXuwrQWlo9cmtZBJgR59TXgBJvS8gfpYYdVMEhl6pXRoUaLG/ttfAhvg6oPh9JSi+Cv8B8A0gedMXID+1RT2JtiP4u+yNA67S1wNpjQFGXJ0RXBqJQBIaCo8lAeuentGenRFcd/uKvXAeUNhalvS1yHcGwQeBAeWo7cco91PTCYVdDM/3hX5U0eTWfpp4Ma7lgCKxdRbYrlFE3Zh21+3IuZECErthUZt42uUYfKEHxO8t6zotPv7c4xVD8nBko9zmQ7ZJZFhtlSDfBpIo5lRLldwOn7JNoiNzCQrtILejrSyHBbeA+GbWOceTWUP8aSioEgaBDW3eUxkEegG1CiTrqYOAJezWdFyx4DksTyRPZhU03+jzm7BbU8vV7fo+TkHSOIndu54fdNDtKA0NOG3i2k/T8lz3einDbXtH3zTTvSmkI5FNNTvQSxBXn+bAQN+0MhTWPNWUqawFB52pkR9V4tJZN8RPAOWtsl2T1F0KL0z1F2av6Be3DDoDw1s0fwAAAABJRU5ErkJggg=="
+          alt="circled-right-2">
+        </button>
+    </div>
+    <div class="line"></div>
+    <div class="banner-footer-section" data-target="levels">
+      <div class="banner-footer-title">${_('All levels')}</div>
+      <div class="banner-footer-description">${_('From basic to advanced')}</div>
+      <button class="arrow-scroll" id="arrow-scroll">
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC10lEQVR4nM1XO28TQRA+6Xb86EgKI9EA4SfQ0PCmAQK/gj/A4xeAEMImpqaCIAJSEA2Y+GaccBAlEUV+AAFBkRZxMydTQHVo1ge2se9lOYiRRlrN7s53Mzuvc5z/nrZ2qyUMLgHKPYO8BCTvlO0apeF64bzjR5Wp4ZU7MmeQHwPJdyD+ZkiWgWTBIF9VtmuS50AS6BlD8qiMfHhyxJWoDCRNIP5pSF66Hp92/Mgknvcj4yKfAeSW3lHPqI5ioKvd/UC8aYg/mHZwvOg3GwpOGuSPQLzhYLeWG9SQfAFkz/F5nzMptWQGiMmgfM4Gt+7lzR5oilvzkh8ZBbeWL0elxHP6purePJYC8RXlTPCWzBjkHY38sfsaiUD8wwZRDgKSB8p5zhoMTmjAldfkyJhNTRl+lUdRUWB7Hvm1QVkclm7tVjUH81o7CbBLfBZQukNFpkTBZS0ORQKqKLCzHYEWGbcTXuwrQWlo9cmtZBJgR59TXgBJvS8gfpYYdVMEhl6pXRoUaLG/ttfAhvg6oPh9JSi+Cv8B8A0gedMXID+1RT2JtiP4u+yNA67S1wNpjQFGXJ0RXBqJQBIaCo8lAeuentGenRFcd/uKvXAeUNhalvS1yHcGwQeBAeWo7cco91PTCYVdDM/3hX5U0eTWfpp4Ma7lgCKxdRbYrlFE3Zh21+3IuZECErthUZt42uUYfKEHxO8t6zotPv7c4xVD8nBko9zmQ7ZJZFhtlSDfBpIo5lRLldwOn7JNoiNzCQrtILejrSyHBbeA+GbWOceTWUP8aSioEgaBDW3eUxkEegG1CiTrqYOAJezWdFyx4DksTyRPZhU03+jzm7BbU8vV7fo+TkHSOIndu54fdNDtKA0NOG3i2k/T8lz3einDbXtH3zTTvSmkI5FNNTvQSxBXn+bAQN+0MhTWPNWUqawFB52pkR9V4tJZN8RPAOWtsl2T1F0KL0z1F2av6Be3DDoDw1s0fwAAAABJRU5ErkJggg=="
+          alt="circled-right-2">
+      </button>
+    </div>
+    <div class="line"></div>
+    <div class="banner-footer-section" data-target="experts">
+      <div class="banner-footer-title">${_('MEET OUR EXPERTS')}</div>
+      <div class="banner-footer-description">${_('Our global network of experts brings a wealth of industry expertise')}</div>
+      <button class="arrow-scroll" id="arrow-scroll">
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC10lEQVR4nM1XO28TQRA+6Xb86EgKI9EA4SfQ0PCmAQK/gj/A4xeAEMImpqaCIAJSEA2Y+GaccBAlEUV+AAFBkRZxMydTQHVo1ge2se9lOYiRRlrN7s53Mzuvc5z/nrZ2qyUMLgHKPYO8BCTvlO0apeF64bzjR5Wp4ZU7MmeQHwPJdyD+ZkiWgWTBIF9VtmuS50AS6BlD8qiMfHhyxJWoDCRNIP5pSF66Hp92/Mgknvcj4yKfAeSW3lHPqI5ioKvd/UC8aYg/mHZwvOg3GwpOGuSPQLzhYLeWG9SQfAFkz/F5nzMptWQGiMmgfM4Gt+7lzR5oilvzkh8ZBbeWL0elxHP6purePJYC8RXlTPCWzBjkHY38sfsaiUD8wwZRDgKSB8p5zhoMTmjAldfkyJhNTRl+lUdRUWB7Hvm1QVkclm7tVjUH81o7CbBLfBZQukNFpkTBZS0ORQKqKLCzHYEWGbcTXuwrQWlo9cmtZBJgR59TXgBJvS8gfpYYdVMEhl6pXRoUaLG/ttfAhvg6oPh9JSi+Cv8B8A0gedMXID+1RT2JtiP4u+yNA67S1wNpjQFGXJ0RXBqJQBIaCo8lAeuentGenRFcd/uKvXAeUNhalvS1yHcGwQeBAeWo7cco91PTCYVdDM/3hX5U0eTWfpp4Ma7lgCKxdRbYrlFE3Zh21+3IuZECErthUZt42uUYfKEHxO8t6zotPv7c4xVD8nBko9zmQ7ZJZFhtlSDfBpIo5lRLldwOn7JNoiNzCQrtILejrSyHBbeA+GbWOceTWUP8aSioEgaBDW3eUxkEegG1CiTrqYOAJezWdFyx4DksTyRPZhU03+jzm7BbU8vV7fo+TkHSOIndu54fdNDtKA0NOG3i2k/T8lz3einDbXtH3zTTvSmkI5FNNTvQSxBXn+bAQN+0MhTWPNWUqawFB52pkR9V4tJZN8RPAOWtsl2T1F0KL0z1F2av6Be3DDoDw1s0fwAAAABJRU5ErkJggg=="
+          alt="circled-right-2">
+      </button>
+    </div>
+    <div class="line"></div>
+    <div class="banner-footer-section" data-target="certification">
+      <div class="banner-footer-title">${_('Earn and share')}</div>
+      <div class="banner-footer-description">${_('Earn CPD certificates and share them with your network')}</div>
+      <button class="arrow-scroll" id="arrow-scroll">
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC10lEQVR4nM1XO28TQRA+6Xb86EgKI9EA4SfQ0PCmAQK/gj/A4xeAEMImpqaCIAJSEA2Y+GaccBAlEUV+AAFBkRZxMydTQHVo1ge2se9lOYiRRlrN7s53Mzuvc5z/nrZ2qyUMLgHKPYO8BCTvlO0apeF64bzjR5Wp4ZU7MmeQHwPJdyD+ZkiWgWTBIF9VtmuS50AS6BlD8qiMfHhyxJWoDCRNIP5pSF66Hp92/Mgknvcj4yKfAeSW3lHPqI5ioKvd/UC8aYg/mHZwvOg3GwpOGuSPQLzhYLeWG9SQfAFkz/F5nzMptWQGiMmgfM4Gt+7lzR5oilvzkh8ZBbeWL0elxHP6purePJYC8RXlTPCWzBjkHY38sfsaiUD8wwZRDgKSB8p5zhoMTmjAldfkyJhNTRl+lUdRUWB7Hvm1QVkclm7tVjUH81o7CbBLfBZQukNFpkTBZS0ORQKqKLCzHYEWGbcTXuwrQWlo9cmtZBJgR59TXgBJvS8gfpYYdVMEhl6pXRoUaLG/ttfAhvg6oPh9JSi+Cv8B8A0gedMXID+1RT2JtiP4u+yNA67S1wNpjQFGXJ0RXBqJQBIaCo8lAeuentGenRFcd/uKvXAeUNhalvS1yHcGwQeBAeWo7cco91PTCYVdDM/3hX5U0eTWfpp4Ma7lgCKxdRbYrlFE3Zh21+3IuZECErthUZt42uUYfKEHxO8t6zotPv7c4xVD8nBko9zmQ7ZJZFhtlSDfBpIo5lRLldwOn7JNoiNzCQrtILejrSyHBbeA+GbWOceTWUP8aSioEgaBDW3eUxkEegG1CiTrqYOAJezWdFyx4DksTyRPZhU03+jzm7BbU8vV7fo+TkHSOIndu54fdNDtKA0NOG3i2k/T8lz3einDbXtH3zTTvSmkI5FNNTvQSxBXn+bAQN+0MhTWPNWUqawFB52pkR9V4tJZN8RPAOWtsl2T1F0KL0z1F2av6Be3DDoDw1s0fwAAAABJRU5ErkJggg=="
+          alt="circled-right-2">
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <%include file="${courses_list}" />
+</section>
+
+<section id="levels">
+  <div class="levels-content">
+    <h3 class="titles-sections">${_('ALL LEVELS')}</h3>
+    <p>${_('The Holcim Sustainable Construction Academy courses are designed to be flexible and modular. If you are new to the principles of sustainable construction, you may opt for a more linear and holistic approach, going from Topic 1 to Topic 10. If there are topics you are already familiar with, you can choose a topic that is new to you or resonates with you the most, depending on your background, years of experience, educational level and knowledge needs. The breakdown below will help you better understand the different levels:')}</p>
+
+    <div class="levels-footer">
+      <div class="levels-footer-section">
+        <div class="levels-footer-title">${_('BASIC')}</div>
+        <div class="levels-footer-description">${_('You have little knowledge or experience in construction or the built environment. You would like to gain some foundational knowledge of sustainable construction and the basic concepts, vocabulary and terms that are commonly used in this topic.')}</div>
+      </div>
+      <div class="line"></div>
+      <div class="levels-footer-section">
+        <div class="levels-footer-title">${_('INTERMEDIATE')}</div>
+        <div class="levels-footer-description">${_('You have some knowledge and experience in construction or the built environment. You would like to delve deeper into specific topics in Sustainable Construction, discover current trends and relate them to your current practice.')}</div>
+      </div>
+      <div class="line"></div>
+      <div class="levels-footer-section">
+        <div class="levels-footer-title">${_('ADVANCED')}</div>
+        <div class="levels-footer-description">${_('You have very good and holistic knowledge and are currently working in construction or the built environment. You would like to gain very specific technical knowledge, learn about practical tools and techniques that could be applied directly to your day-to-day work.')}</div>
+      </div>
+    </div>
+
+</section>
+
+<section id="experts" class="experts-content">
+  <div class="carousel-controls">
+    <button onclick="slideRight()" class="prevBtn" id="slideLeft">
+      <img
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACq0lEQVR4nM1XyW4TQRBtaaq83EgOQeIChJ/gws6F9Sv4AeAPQAKR7c6JRQSkIC7gOK5yooEoiTjkAwgIDrkipsoyBzg1qradzbE9Y08kntTSuGemX3fNq1dl5/57bGyXC5TcQtIZIJlH1k82wjXpdFRr3HSxL+XGV6zrJJC8RNbfyPILWBeQdRZI7toI16xvkTWxZ4D1eZHk9PCMVV9E1jlk+Qus76OaXHKxh57Pxx4ikstIUrF3LDK2RjbS5eZxZFkHli+wlJzLumfg5AKQfEWWNUfNidSkwPoDSWoulmNuWFR0DFkYSL8PJg/hlfUWaZ+wpkXswcjDyRd8oedz9k0tvCOd9CAqOgYkW6b8Q++bEpHlTxBRzgBKzpvgiit65pCbljLyYdAiUb1xw216zEqOJItA+mL/7MZ22XJw0Glb6aWN9Erds2GWK0ja3GcyBU5umzn0ExSSPDZS4MZZNww2PZrJhIjtLqrT5j49SVlnkVSHJm0DSN8h61TntwOWN71UhyyP8iA1tK12fneCNAaSezsTnXmWh8jqkeUzsj7NNuTOwfWA5b5xpSF+cKTEQPI6mHqvUI8iqm6DepVeXKQzOYrryc6EFXEklX7GkEs6kUpEjWu7k7EvWXJbPU1jIGX+eSIrb1TXq10GYjA7syI+aAFrf7IXeGdaqQLrs64bxSU5FYrEgFMPg6guF0ORqOvk4btqNXJbVspyY63pOLB82yeqHo3AmhXvXBqBlqCWkXW1byMQQM0Ja1cC+Sgnr+m4kaZrfTqg5oSd3MJu38dlhOmkHd7V7CW06otmLCY4K+JWT/s2AJseWykjS+Ed+6YDw9sH1hKFVAsNvSZt95nb09DPhTlSsTy1lCmtJCddboh9yYq41VPzWyT9aCNcs05F3Lie61+Yo8I/4/g5+1QxRfMAAAAASUVORK5CYII="
+        alt="left arrow">
+    </button>
+    <button onclick="slideLeft()" class="nextBtn" id="slideRight">
+      <img
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACoklEQVR4nM1Xu24TURBdae947Y6kMAUFED6BhoY3Dc+vgA8A/gAqYmJqKh4iIAXRgLE9Y0cLkRNR5AMICIrUsDMrU0C1aK4jsLH36Y3Eka60ujt3j2fumYcd57/H1m6tgsFVQLlvkFeB5L0u+4zScLvhFcePqqXxeT1ZMshPgeQHEH83JGtAsmKQb+qyzyQvgSRQG0Py2EM+WpyxHXlA0gTiX4bktdvls44fmVh7PzIu8jlAbukZjYx+Ix9pf3gQiDcN8UfTCU7m/c2GgtMG+RMQDxwc1jOTGpKvgNx1fD7gFEVLFoCYDMqXdHIbXt4ckSaENSv8yCi59XwtqsTa6Z1qeOfy9F+0ZMEg76jyZ75XJQLxTyuikmEwOKWC89bl2IyXmjL8JvdX25Gn+Z1mBshvDcqTyd2t3ZrmYBFva/1vh4Ak1GtKsnOJzwPKcKLIVCi4psWhqKAA5bgtICgPYo22I1AbtxdeHj/Y0OrjzAFD4QlAEVs44mxQXgHJ8tghfhGruiKex4QdRqV2dfyAb5BvTRvyDSB5mG/xByCJgPjOlMfEt5UrC/H1OYjvphIb5OdJd1NiqJuG+Nn+iItkJUVc9/5saBMHFFbJ72s6obCL4cW/m35U1eTWfpqbFYf1TAWkJxemCohCy5k28dzE2xFMFIUYAHHbkDyaeuF1+IhtEkW8ToHb4zO2SfRkafavGg1yO9rKSmPtyqIh/jwhqphBYKDNu5RBYCSoPpBsJA4CFjis67hiyefxvCuLSppt9JlQKg807Ho/Tk6oTvbCu5GddDzsKA0VnDZx7aeJeW7VrSnDHXtG7zQ1vAnQkcimmh3oJdirPs2xgb5p91BY81RTproeHHZKgx9VNV+1n2q9BZR3uuwzybJL4aVS/8LsF34DOuc6Aq8U/akAAAAASUVORK5CYII="
+        alt="right arrow">
+    </button>
+  </div>
+  <div class="experts-title"><h3 class="titles-sections">${_('MEET OUR EXPERTS')}</h3></div>
+  <div id="slider-container">
+    
+    <div id="slider">
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Brogan-Ramboll-Headshot2.png')}"
+            alt="Brogan MacDonald photo">
+          <div class="expert-info">
+            <div class="name-expert">Brogan MacDonald</div>
+            <div class="area">Ramboll</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-5+2024/about"> Low-Carbon
+                Concrete</a>
+            </div>
+            <div class="topic">and
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-6+2024/about"> Circular
+                Construction</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Pastle2.png')}" alt="Paul Astle photo">
+          <div class="expert-info">
+            <div class="name-expert">Paul Astle</div>
+            <div class="area">Ramboll</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-5+2024/about"> Low-Carbon
+                Concrete</a>
+            </div>
+            <div class="topic">and
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-6+2024/about"> Circular
+                Construction</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img"
+            src="${static.url('images/experts/Chris Carroll2.png')}"
+            alt="Chris Carroll photo">
+          <div class="expert-info">
+            <div class="name-expert">Chris Carroll</div>
+            <div class="area">ARUP</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-7+2024/about">Holcim Academy
+                Roundtable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/John Orr2.png')}" alt="Prof.Dr.John Orr photo">
+          <div class="expert-info">
+            <div class="name-expert">Prof.Dr.John Orr</div>
+            <div class="area">University of Cambridge</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-2+2024/about">Life-Cycle</a><span>,</span>
+            </div> 
+            <div class="topic">
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-4+2024/about">Designing with Concrete
+                Academy</a>
+            </div>
+            <div class="topic">and
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-7+2024/about">Academy Roundtable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Thomas Schroepfer2.png')}"
+            alt="Prof.Dr.Thomas Schroepfer photo">
+          <div class="expert-info">
+            <div class="name-expert">Prof.Dr.Thomas Schroepfer</div>
+            <div class="area">Singapore University of Technology and Design</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-10+2024/about">Regenerative
+                Cities</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Philippe Block2.png')}"
+            alt="Prof.Dr.Philippe Block photo">
+          <div class="expert-info">
+            <div class="name-expert">Prof.Dr.Philippe Block</div>
+            <div class="area">ETH Zürich Rippmann Floor System</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-4+2024/about">Designing with
+                Concrete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Rossella2.png')}" alt="Rossella Nicolin photo">
+          <div class="expert-info">
+            <div class="name-expert">Rossella Nicolin</div>
+            <div class="area">Laing O’Rourke</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-7+2024/about">Holcim Academy
+                Roundtable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Shajay2.png')}"
+            alt="Shajay Bhooshan photo">
+          <div class="expert-info">
+            <div class="name-expert">Shajay Bhooshan</div>
+            <div class="area">Zaha Hadid Architects</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-9+2024/about">Future of Concrete
+                Construction</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Kritika2.png')}" alt="Kritika Kharbanda photo">
+          <div class="expert-info">
+            <div class="name-expert">Kritika Kharbanda</div>
+            <div class="area">Henning Larsen</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-2+2024/about">Life-Cycle Stages
+                of Construction and Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Robin Grossinger2.png')}"
+            alt="Robin Grossinger photo">
+          <div class="expert-info">
+            <div class="name-expert">Robin Grossinger</div>
+            <div class="area">Second Nature Ecology + Design</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-10+2024/about">Regenerative
+                Cities</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Fragkoulis Kanavaris2.png')}"
+            alt="Fragkoulis Kanavaris photo">
+          <div class="expert-info">
+            <div class="name-expert">Fragkoulis Kanavaris</div>
+            <div class="area">ARUP</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-7+2024/about">Holcim Academy
+                Roundtable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Olivia Phillips3.png')}"
+            alt="Olivia Phillips photo">
+          <div class="expert-info">
+            <div class="name-expert">Olivia Phillips</div>
+            <div class="area">Canary Wharf Group</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-7+2024/about">Holcim Academy
+                Roundtable</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Sandra2.png')}" alt="Dr.Sandra Boivin photo">
+          <div class="expert-info">
+            <div class="name-expert">Dr.Sandra Boivin</div>
+            <div class="area">Holcim Innovation Centre</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-9+2024/about">Future of Concrete
+                Construction</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <img class="rounded-img" src="${static.url('images/experts/Christophe Levy2.png')}" alt="Christophe photo">
+          <div class="expert-info">
+            <div class="name-expert">Christophe Levy</div>
+            <div class="area">Holcim Innovation Centre</div>
+            <div class="topic">TOPIC:
+              <a href="https://holcimacademy.com/courses/course-v1:HOLCIMACADEMY+SC101-3+2024/about">Concrete
+                Essentials: Basic Properties of Concrete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="expert-item">
+          <div class="expert-item-more">AND MANY MORE...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<script>
+  const container = document.getElementById('experts');
+  const slider = document.getElementById('slider');
+  const slides = document.getElementsByClassName('slide');
+
+  let currentPosition = 0;
+  let currentMargin = 0;
+  let slidesPerPage = 0;
+  let slidesCount = 0;
+  let containerWidth = container.offsetWidth;
+
+  function setParams(width) {
+    if (width < 551) {
+      slidesPerPage = 1;
+    } else if (width < 901) {
+      slidesPerPage = 2;
+    } else if (width < 1101) {
+      slidesPerPage = 3;
+    } else {
+      slidesPerPage = 4;
+    }
+
+    slidesCount = slides.length - slidesPerPage;
+
+    if (currentPosition > slidesCount) {
+      currentPosition = slidesCount;
+    }
+
+    currentMargin = -currentPosition * (100 / slidesPerPage);
+    slider.style.marginLeft = currentMargin + '%';
+  }
+
+  setParams(containerWidth);
+
+  window.addEventListener('resize', () => {
+    containerWidth = container.offsetWidth;
+    setParams(containerWidth);
+  });
+
+  function slideRight() {
+    if (currentPosition > 0) {
+      currentPosition--;
+      currentMargin = -currentPosition * (100 / slidesPerPage);
+      slider.style.marginLeft = currentMargin + '%';
+    }
+  }
+
+  function slideLeft() {
+    if (currentPosition < slidesCount) {
+      currentPosition++;
+      currentMargin = -currentPosition * (100 / slidesPerPage);
+      slider.style.marginLeft = currentMargin + '%';
+    }
+  }
+</script>
+
+<section id="testimonies">
+  <div class="testimonies-content">
+    <h3 class="titles-sections-testimonies">${_('TESTIMONIALS')}</h3>
+    <div class="testimonies">
+      
+    <div class="testimonie">
+        <img class="img-quote" src="${static.url('images/quotes.png')}" alt="${_('Quote')}" />
+            <p>
+                ${_("To reduce a building's embodied carbon footprint, it is imperative to")}
+                ${_('learn about the latest innovations, adaptability, and scalability. The')}
+                ${_('Holcim Sustainable Construction Academy is a great place to start.”')}
+            </p>
+        <div class="author-info">
+            <p class="mt-4">Kritika Kharbanda</p>
+            <p class="testimonie-prof">${_('Head of Sustainability, Henning Larsen Architects')}</p>
+        </div>
+    </div>
+
+    <div class="line-white"></div>
+
+    <div class="testimonie">
+      <img class="img-quote" src="${static.url('images/quotes.png')}" alt="Quote" />
+          <p>
+            ${_('This is an exciting new tool to empower professionals in the built environment.')}
+            ${_("I'm proud to have contributed to the program, which has the potential")}
+            ${_('to make a lasting impact on both our industry and planet.”')}
+          </p>
+      <div class="author-info">
+          <p class="mt-4">Dr. John Orr</p>
+          <p class="testimonie-prof">${_('Professor of Structural Engineering, University of Cambridge')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certification">
+  <div class="certification-content">
+    <div class="certificate-title">
+      <h3 class="titles-sections">${_('CERTIFICATION')}</h3>
+      <p>${_('Earn and share the CPD certificate with your network')}</p>
+    </div>
+    <div class="certifications">
+      <div class="certification-1">
+        <div class="cpd-logo-banner">
+          <img class="cpd-logo" src="${static.url('images/cpd-logo2.png')}" />
+        </div>
+        <div class="certification-text-1">${_('All of our courses are certified by the CPD Certification Service. CPD stands')} 
+          ${_('for')} 
+          ${_('Continuing Professional Development and is the term used to describe the learning')} 
+          ${_('activities professionals engage in to develop and enhance their abilities. CPD')} 
+          ${_('Certification Service is widely recognised by the international construction sector,')} 
+          ${_('and it works alongside professional bodies to ensure training courses, seminars and')} 
+          ${_('learning activities are compatible with CPD policies of the industry.')} 
+        </div>
+      </div>
+      <div class="line-white"></div>
+      <div class="certification-2">
+        <div class="certificate-image-position">
+          <img class="certificate-image" src="${static.url('images/certificate_holcim.png')}" />
+        </div>
+        <div class="certification-text-2">
+          ${_('Upon completion of each course with a minimum grade of 80%,')}
+          ${_('you will receive a certificate that you can share with your network')}
+          ${_('and submit as a part of your CPD requirements.')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+% if show_homepage_promo_video:
+<section id="video-modal" class="modal home-page-video-modal video-modal">
+  <div class="inner-wrapper">
+    <iframe title="YouTube Video" width="640" height="360"
+      src="//www.youtube.com/embed/${homepage_promo_video_youtube_id}?showinfo=0" frameborder="0"
+      allowfullscreen></iframe>
+  </div>
+</section>
+% endif
+
+<%block name="js_extra">
+  <script type="text/javascript">
+    $(window).load(function () {
+      if (getParameterByName('next')) {
+        $('#login').trigger("click");
+      }
+    })
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.banner-footer-section').forEach(section => {
+        section.addEventListener('click', function () {
+          const targetId = this.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+## NOTE: This won't work in production, because anonymous views are cached, so it will
+## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function () { $('#signup_action').trigger("click"); });
+</script>
+% endif

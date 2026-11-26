@@ -1,0 +1,2612 @@
+$holcimBrightGreen: #93c02e;
+$holcimBrightBlue: #05baf0;
+$holcimDarkBlue: #1d4370;
+$holcimGreen: #00956f;
+$holcimViolet: #461e6e;
+$holcimWhite: #fff;
+$holcimBackground: #F0F0F0;
+
+body {
+    font-family: "Holcim" !important;
+    color: black;
+    background: $holcimWhite;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Holcim-Headline" !important;
+    color: $holcimDarkBlue;
+}
+
+.cc-grower {
+    display: flex;
+    max-height: 15rem !important;
+}
+
+.courses-container {
+    background: $holcimWhite;
+    position: relative;
+}
+
+.home-banner-title {
+    font-size: 5rem;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimWhite;
+    width: 100%;
+    margin: 0;
+}
+
+.home>header {
+    background: transparent !important;
+}
+
+// Hide important dates from course about
+.courses-container .courses .course .course-info .course-date {
+    display: none;
+}
+
+.course-info .course-sidebar .important-dates {
+    display: none;
+}
+
+.background-video {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    top: 0;
+}
+
+.outer-wrapper,
+.title,
+.heading-group {
+    position: relative;
+    z-index: 1;
+}
+
+.home>header .outer-wrapper {
+    max-width: 100% !important;
+    padding: 6vh;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+// HEADER // 
+
+.global-header {
+    position: absolute;
+    top: 0;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+.global-header .header-logo {
+    display: none;
+}
+
+.secondary-header {
+    display: flex;
+    align-items: center;
+}
+
+.menu-title {
+    padding-right: 1rem;
+}
+
+.menu-title:hover {
+    text-decoration: none;
+}
+
+.dropdown-user-menu {
+    background: $holcimWhite;
+    position: absolute;
+    top: 102%;
+    right: 15%;
+    width: auto;
+    padding: 5px;
+    align-items: flex-end;
+    margin: 0%;
+    box-shadow: 0px 0px 9px 4px rgba(0, 0, 0, 0.15);
+    text-align: end;
+}
+
+.mobile-nav-item .dropdown-item .dropdown-nav-item {
+    color: $holcimDarkBlue;
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.user-image-frame {
+    border-radius: 50%;
+    width: 30px;
+}
+
+.link-menu {
+    color: $holcimDarkBlue !important;
+    font-family: "Holcim" !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease !important;
+    text-transform: uppercase !important;
+    text-align: end;
+}
+
+/* HOME */
+
+.home-banner {
+    position: fixed;
+    top: 0;
+    width: -webkit-fill-available;
+    background: transparent;
+    transition: background 0.3s ease, color 0.3s ease;
+    z-index: 1000;
+    padding: 15px 15%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-banner.scrolled {
+    background: white;
+    box-shadow: 0 20px 20px rgba(11, 11, 9, 0.3);
+}
+
+.home-banner.scrolled .link {
+    color: $holcimDarkBlue !important;
+    text-transform: uppercase;
+}
+
+.nav-header {
+    display: flex;
+    gap: 1rem;
+    flex-direction: row;
+    justify-content: center;
+    align-items: baseline;
+}
+
+.nav-header .link,
+.menu-toggle {
+    color: $holcimWhite !important;
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.nav-header .show .link {
+    color: $holcimDarkBlue !important;
+}
+
+.nav-header .link:hover {
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.SignIn {
+    background: $holcimBrightBlue;
+    color: $holcimWhite !important;
+    font-family: "Holcim" !important;
+    font-weight: 700 !important;
+    border-radius: 12px;
+    padding: 3px 10px 2px 10px;
+    font-size: 1rem !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+
+/* Estilos responsive */
+@media screen and (max-width: 768px) {
+    .nav-header {
+        display: none;
+        flex-direction: column;
+        align-items: flex-end;
+        background: #fff;
+        position: absolute;
+        top: 102%;
+        right: 15%;
+        width: auto;
+        padding: 5px;
+        align-items: flex-end;
+        margin: 0%;
+        box-shadow: 0px 0px 9px 4px rgba(0, 0, 0, 0.15);
+        gap: 0;
+    }
+
+    .nav-header a {
+        color: white;
+        text-decoration: none;
+        padding: 10px;
+        display: block;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        left: 80%;
+        box-shadow: none !important;
+        margin: 0;
+        padding: 5px 0 0 0;
+    }
+
+    .menu-toggle:hover {
+        background: transparent !important;
+    }
+
+    .nav-header.show {
+        display: flex;
+    }
+
+    .SignIn {
+        background: transparent;
+    }
+}
+
+//
+
+.home>header .home-banner-info {
+    line-height: 1.3;
+    color: $holcimWhite;
+    font-size: 28px;
+    width: auto;
+    font-family: 'Holcim';
+    font-weight: 700;
+    position: relative;
+    margin: 0 15%;
+    top: 45%;
+}
+
+.home>header {
+    height: 100vh;
+    box-shadow: none;
+}
+
+.home-banner-description {
+    line-height: 1.3;
+    color: $holcimWhite;
+    font-size: 1.3rem;
+    width: 50%;
+    font-family: 'Holcim';
+    font-weight: 700;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.left-logo {
+    width: 150px;
+}
+
+.logo-center {
+    display: flex;
+    justify-content: center;
+
+}
+
+.logo-1 {
+    width: 25rem;
+}
+
+@media (max-width: 991.98px) {
+    .hidden-mobile:not(.mobile-nav-link) {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hidden-mobile:not(.mobile-nav-link) {
+        display: none;
+    }
+
+    .logo-1 {
+        width: 15rem;
+    }
+}
+
+/* Banner buttons  */
+.buttons-container {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 1rem;
+}
+
+.enroll-button {
+    height: 15px;
+    font-size: 1rem !important;
+    width: auto;
+    padding: 15px 30px;
+    border-radius: 20px;
+    background: $holcimWhite;
+    color: $holcimDarkBlue !important;
+    text-decoration: none !important;
+    text-shadow: none;
+    text-transform: uppercase;
+    font-family: 'Holcim' !important;
+    font-weight: 700 !important;
+    text-align: center;
+    border: none;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.enroll-button:hover {
+    background: linear-gradient(90deg, $holcimBrightGreen 15%, $holcimBrightBlue 50%, $holcimDarkBlue 100%) !important;
+    color: $holcimWhite !important;
+}
+
+.sign-in-button,
+.sign-in-button:not(.btn),
+.sign-in-button:visited:not(.btn) {
+    border-radius: 20px;
+    background: linear-gradient(90deg, $holcimBrightGreen 15%, $holcimBrightBlue 50%, $holcimDarkBlue 100%) !important;
+    width: auto;
+    padding: 15px 30px;
+    color: #fff !important;
+    font-size: 1rem !important;
+    font-style: normal;
+    height: 15px;
+    text-decoration: none !important;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Holcim';
+    font-weight: 700;
+}
+
+.sign-in-button:hover,
+.sign-in-button:not(.btn):hover,
+.sign-in-button:visited:not(.btn):hover {
+    background: $holcimWhite !important;
+    color: $holcimDarkBlue !important;
+}
+
+.banner-footer {
+    display: flex;
+    justify-content: center;
+    background: $holcimWhite;
+    text-align: center;
+    position: relative;
+    padding: 1rem;
+    margin: 3.5% 15% 3%;
+    border: 2px solid;
+    border-image: linear-gradient(90deg,
+            $holcimBrightGreen 15%,
+            $holcimBrightBlue 50%,
+            $holcimDarkBlue 100%);
+    border-image-slice: 1;
+}
+
+.banner-footer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor: pointer;
+    align-items: center;
+    color: $holcimDarkBlue;
+}
+
+.arrow-scroll {
+    margin-top: 1rem;
+}
+
+.about-footer-section:hover .arrow-scroll path {
+    stroke: $holcimBrightBlue;
+}
+
+.banner-footer-section:hover .arrow-scroll path {
+    stroke: $holcimBrightBlue;
+}
+
+.banner-footer-title {
+    color: $holcimDarkBlue;
+    text-transform: uppercase;
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.banner-footer-description {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: $holcimDarkBlue;
+}
+
+.line {
+    background-color: $holcimBrightBlue;
+    width: 2px;
+    height: auto;
+}
+
+// Responsive 
+
+@media screen and (max-width: 1580px) {
+    .home-banner-title {
+        font-size: 3rem;
+    }
+}
+
+@media screen and (max-width: 990px) {
+
+    .home>header .home-banner-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        margin-bottom: 0;
+        padding-top: 0;
+        margin: 2rem;
+        top: 30%;
+    }
+
+    .home-banner {
+        padding: 15px 2rem;
+    }
+
+    .home-banner-description {
+        width: 100%;
+    }
+
+    .line {
+        height: 1px;
+        width: 80%;
+        margin: 10px;
+    }
+
+    .banner-footer-section {
+        width: 100%;
+        justify-content: center;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .banner-footer {
+        flex-direction: column;
+        align-items: center;
+        margin: 2%;
+        margin: 30px 20px 30px 20px;
+    }
+
+    .levels-footer {
+        flex-direction: column;
+    }
+
+    #testimonies,
+    #certification,
+    .filters-discover {
+        margin: 20px !important;
+    }
+
+    .experts-content {
+        padding: 20px !important;
+        align-items: center !important;
+        height: 53vh;
+    }
+
+    .filters-discovery,
+    .titles-sections,
+    .filters-discover,
+    .titles-sections-testimonies {
+        font-size: 2rem !important;
+        text-align: center;
+    }
+
+}
+
+@media screen and (max-width: 670px) {
+    .enroll-button {
+        font-size: 12px !important;
+    }
+
+    .sign-in-button,
+    .sign-in-button:not(.btn),
+    .sign-in-button:visited:not(.btn) {
+        font-size: 12px !important;
+    }
+}
+
+@media screen and (max-width: 460px) {
+    .home-banner-title {
+        font-size: 2rem;
+    }
+}
+
+.courses-listing .courses-list .courses-listing-item li {
+    border-radius: 6px;
+    border: 1px solid;
+    padding: 1%;
+}
+
+/* COURSE ABOUT  */
+
+.container-about {
+    margin: 0;
+    padding: 3% 15%;
+}
+
+.course-info .details {
+    float: left;
+    margin-right: 0;
+    width: 100%;
+    font-family: "Holcim";
+    color: $holcimDarkBlue;
+}
+
+.course-info .intro-inner-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0 15%;
+}
+
+.course-about-image {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    filter: brightness(70%)
+}
+
+.course-info header.course-profile .intro-inner-wrapper {
+    max-width: 100% !important;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro>.heading-group {
+    border-bottom: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro .main-cta a.register {
+    height: 12px;
+    font-size: 1rem !important;
+    width: 14rem;
+    padding: 20px;
+    border-radius: 20px;
+    background: $holcimWhite;
+    color: $holcimDarkBlue !important;
+    text-decoration: none !important;
+    text-shadow: none;
+    text-transform: uppercase;
+    font-family: 'Holcim' !important;
+    font-weight: 700 !important;
+    text-align: center;
+    border: none;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+    justify-content: center;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro .main-cta a.register:hover:not(:disabled) {
+    background: linear-gradient(90deg, $holcimBrightGreen 15%, $holcimBrightBlue 50%, $holcimDarkBlue 100%) !important;
+    color: $holcimWhite !important;
+}
+
+.intro-inner-wrapper .intro .main-cta a.register {
+    box-shadow: none !important;
+}
+
+.teacher-image {
+    border: none !important;
+    border-radius: 50%;
+    width: 7rem !important;
+    height: 7rem !important;
+    padding: 0 !important;
+    margin: 0 15px 0 15px !important;
+}
+
+.teacher-image img {
+    margin: 0 !important;
+}
+
+@media screen and (max-width: 500px) {
+
+    .course-info .details .inner-wrapper .course-staff .teacher,
+    .course-info .details .entitlement-unenrollment-modal .entitlement-unenrollment-modal-inner-wrapper .course-staff .teacher,
+    .entitlement-unenrollment-modal .course-info .details .entitlement-unenrollment-modal-inner-wrapper .course-staff .teacher {
+        margin-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .teacher-image {
+        margin: 0 15px 2rem 15px !important;
+    }
+}
+
+.course-info .details .inner-wrapper .course-staff .teacher h3 {
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+}
+
+.course-info .details p {
+    font-size: 13px;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro {
+    position: absolute;
+    padding: 3% 15%;
+    width: 100%;
+    top: 18rem;
+}
+
+@media screen and (max-width: 670px) {
+    .course-info header.course-profile .intro-inner-wrapper .intro {
+        padding: 0% 10%;
+    }
+}
+
+@media screen and (max-width: 880px) {
+    .course-info header.course-profile .intro-inner-wrapper .intro {
+        top: 30%;
+    }
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro .main-cta strong {
+    height: 12px;
+    font-size: 12px !important;
+    width: auto;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: none;
+    background: $holcimWhite;
+    color: $holcimDarkBlue !important;
+    text-decoration: none !important;
+    text-shadow: none;
+    text-transform: uppercase;
+    font-family: 'Holcim' !important;
+    font-weight: 700 !important;
+    text-align: center;
+    border: none;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro .main-cta span.register {
+    height: 12px;
+    font-size: 12px !important;
+    width: auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: $holcimWhite;
+    color: $holcimDarkBlue !important;
+    text-decoration: none !important;
+    text-shadow: none;
+    text-transform: uppercase;
+    font-family: 'Holcim' !important;
+    font-weight: 700 !important;
+    text-align: center;
+    border: none;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+    box-shadow: none;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .intro .main-cta strong:hover:not(:disabled) {
+    background: linear-gradient(90deg, $holcimBrightGreen 15%, $holcimBrightBlue 50%, $holcimDarkBlue 100%) !important;
+    color: $holcimWhite !important;
+}
+
+.course-about-banner-title.hyphenated {
+    font-size: 5rem;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimWhite;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    max-height: calc(97px * 4);
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.course-info header.course-profile .intro-inner-wrapper .media .hero img {
+    width: 406px;
+    height: 162px;
+}
+
+.course-info header.course-profile {
+    border-bottom: none;
+}
+
+.course-info header.course-profile .intro-inner-wrapper {
+    border: none !important;
+    background: $holcimWhite;
+}
+
+.about h2 {
+    font-size: 40px;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimDarkBlue;
+}
+
+.course-staff h2 {
+    font-size: 40px;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimDarkBlue;
+}
+
+@media (max-height: 800px) {
+    .course-about-banner-title.hyphenated {
+        font-size: 4rem;
+        margin-top: 0;
+    }
+
+    .course-info header.course-profile .intro-inner-wrapper .intro {
+        top: 12rem;
+    }
+
+    .home>header .home-banner-info {
+        padding-top: 10rem;
+        top: 30%
+    }
+
+    .home-banner-title {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-height: 600px) {
+    .course-about-banner-title.hyphenated {
+        font-size: 3rem;
+        margin-top: 0;
+    }
+
+    .course-info header.course-profile .intro-inner-wrapper .intro {
+        top: 5rem;
+    }
+
+    .home>header .home-banner-info {
+        top: 25%;
+        padding-top: 4rem;
+    }
+
+    .home-banner-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-height: 400px) {
+    .course-about-banner-title.hyphenated {
+        font-size: 2rem;
+        margin-top: 0;
+    }
+
+    .course-info header.course-profile .intro-inner-wrapper .intro {
+        top: 2rem;
+    }
+}
+
+// ABOUT-PAGE //
+
+.about-page {
+    padding: 3% 15% !important;
+    margin: 0;
+    max-width: max-content;
+    min-width: auto;
+}
+
+.banner-about-title {
+    font-size: 5rem;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimWhite;
+    width: 100%;
+    margin: 0;
+}
+
+.about-header {
+    display: flex;
+    flex-direction: row;
+    gap: 4rem;
+}
+
+.about-content-text {
+    width: 40%;
+}
+
+.about-content-text p {
+    font-size: 1.2rem;
+    font-family: "Holcim";
+    padding: 0;
+    margin: 0 !important;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+}
+
+.about-content-image {
+    width: 60%;
+}
+
+.about-image {
+    width: 100%;
+}
+
+.title-about {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: #1d4370;
+    line-height: 1.5;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    padding-top: 2rem;
+}
+
+.carousel-container {
+    width: auto;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    background: $holcimBackground;
+    margin-top: 3rem;
+    height: auto;
+}
+
+.carousel-content {
+    display: none;
+}
+
+.carrousel-active {
+    display: block;
+}
+
+.title-carrousel {
+    font-family: "Holcim-Headline";
+    font-weight: 900;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+    font-size: 2rem;
+    padding: 2% 20%;
+}
+
+.text-carrousel {
+    font-size: 1rem;
+    color: $holcimDarkBlue;
+    font-family: "Holcim";
+    padding: 0% 10%;
+    line-height: 1.5;
+}
+
+.text-carrousel a {
+    text-decoration: underline !important;
+}
+
+.arrow-carrousel {
+    position: absolute;
+    top: 50%;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    background: transparent !important;
+    width: 30px;
+    height: 30px;
+    color: $holcimBrightBlue;
+    box-shadow: none;
+    padding: 0px 0px;
+    text-shadow: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.arrow-carrousel:hover {
+    background-color: $holcimBrightBlue !important;
+}
+
+.arrow-carrousel:hover img,
+.left:hover img,
+.rigth:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.left {
+    left: 10px;
+}
+
+.right {
+    right: 10px;
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 2rem;
+}
+
+.indicator {
+    width: 8%;
+    height: 10px;
+    background-color: $holcimWhite;
+    border-radius: 6px;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.indicator.active {
+    background: linear-gradient(90deg, $holcimBrightGreen 15%, $holcimBrightBlue 50%, $holcimDarkBlue 100%) !important;
+}
+
+@media screen and (max-width: 1580px) {
+    .banner-about-title {
+        font-size: 3rem;
+    }
+
+    .banner-help-info {
+        bottom: 25% !important;
+    }
+}
+
+@media screen and (max-width: 990px) {
+    .about-header {
+        flex-direction: column;
+        align-items: center
+    }
+
+    .about-content-text,
+    .about-content-image {
+        width: 100%;
+    }
+
+    .title-about {
+        text-align: center;
+    }
+
+    .banner-help-info {
+        padding: 15px 2rem !important;
+    }
+
+    .title-carrousel {
+        font-size: 1.5rem;
+    }
+
+    .arrow-carrousel {
+        top: 80%;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .banner-help-info {
+        bottom: 0% !important;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .arrow-carrousel {
+        top: 85%;
+    }
+
+    .about-page {
+        padding: 6% 10% !important;
+    }
+
+    .banner-about-title {
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width: 344px) {
+    .banner-about-title {
+        font-size: 1.5rem;
+    }
+}
+
+// PRIVACY //
+
+.container.about {
+    padding: 6% 15% !important;
+    margin: 0;
+    max-width: max-content;
+    min-width: auto;
+    width: 100%;
+    margin-top: 4rem;
+}
+
+.about p,
+ol,
+li {
+    font-size: 12px;
+    font-family: "Holcim";
+    padding: 0;
+    margin: 0 !important;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+}
+
+.about h5 {
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.about ol {
+    margin: 0;
+    padding: 0 0 0 30px;
+}
+
+// COOKIES //
+
+.cookies {
+    padding: 6% 15% !important;
+    margin: 0;
+    max-width: max-content;
+    min-width: auto;
+    width: auto;
+    margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+    .cookies {
+        padding: 6% 15% !important;
+        margin: 0;
+        max-width: max-content;
+        min-width: auto;
+        width: auto;
+        margin-top: 4rem;
+    }
+}
+
+.policies-container h2 {
+    font-size: 40px;
+    font-family: "Holcim-Headline";
+    font-weight: 900;
+    text-transform: uppercase;
+    color: $holcimDarkBlue;
+}
+
+.policies-container p {
+    font-size: 12px;
+    font-family: "Holcim";
+    padding: 0;
+    margin: 0 !important;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+}
+
+.policies-container h5 {
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.policies-container ol {
+    padding: 0.5rem 1rem;
+}
+
+.policies-container ul {
+    padding: 0.5rem;
+}
+
+.policies-container a {
+    color: $holcimDarkBlue !important;
+    text-decoration: underline !important;
+}
+
+.policies-container ol,
+ul,
+li {
+    font-size: 12px;
+    font-family: "Holcim";
+    margin: 0 !important;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+}
+
+// HELP CENTER (contact) //
+
+.banner-container-help-center {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.banner-help {
+    width: 100%;
+    // height: 100vh;
+    object-fit: cover;
+    filter: brightness(70%);
+}
+
+.banner-help-info {
+    position: absolute;
+    bottom: 0%;
+    left: 0;
+    padding: 3% 15%;
+    background: transparent;
+}
+
+.banner-help-title {
+    font-size: 5rem;
+    font-family: "Holcim-Headline" !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: $holcimWhite;
+    width: 100%;
+    margin: 0;
+}
+
+@media screen and (max-width: 1580px) {
+    .banner-help-title {
+        font-size: 3rem;
+    }
+}
+
+.mauticform_wrapper {
+    max-width: none !important;
+    margin: 3% 15% !important;
+}
+
+.forms {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-l,
+.form-r {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+
+.mauticform-textarea {
+    height: 8rem;
+    width: 100%;
+    background: transparent;
+    box-sizing: border-box;
+    border: none !important;
+    border-bottom: 1px solid !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 14px;
+    color: #222;
+    padding: 0.5em 0 !important;
+}
+
+.mauticform-selectbox,
+.mauticform-input {
+    width: 100%;
+    background: transparent;
+    box-sizing: border-box;
+    border: none !important;
+    border-bottom: 1px solid !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 14px;
+    color: #222;
+    padding: 0.5em 0 !important;
+    height: 2.2rem;
+}
+
+.mauticform-label {
+    font-size: 14px !important;
+    font: unset;
+    color: #222;
+    text-shadow: none;
+    font-weight: 100 !important;
+    margin-bottom: 0 !important;
+}
+
+textarea,
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: "Holcim";
+    font-size: 14px !important;
+    font: unset;
+    height: 35px;
+    padding: 5px 0;
+    vertical-align: top;
+    -webkit-font-smoothing: antialiased;
+    border-bottom: 1px solid #494949;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus {
+    border-color: black;
+    box-shadow: none;
+    outline: none;
+}
+
+.mauticform-row.mauticform-required .mauticform-label:after {
+    content: " " !important;
+}
+
+.mauticform-button-wrapper .mauticform-button.btn-default {
+    border-radius: 20px;
+    background: $holcimDarkBlue !important;
+    border: none !important;
+    width: auto;
+    padding: 6px 30px;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-style: normal;
+    line-height: 24px;
+    text-decoration: none !important;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Holcim';
+    font-weight: 700;
+}
+
+.mauticform-field-8 {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 4rem !important;
+}
+
+
+@media screen and (max-width: 990px) {
+    .banner-container-help-center {
+        height: 100%;
+    }
+
+    .forms {
+        flex-direction: column;
+    }
+
+    .form-l,
+    .form-r {
+        width: 100%;
+    }
+}
+
+//
+
+.social-sharing {
+    display: none;
+}
+
+.about-footer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 10px;
+    align-items: center;
+}
+
+.about-footer-title {
+    font-size: 1.2rem !important;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    color: $holcimDarkBlue;
+    text-transform: uppercase;
+    font-family: "Holcim";
+    font-weight: 700;
+}
+
+.about-footer-description {
+    font-size: 1rem;
+    line-height: 1.1;
+    color: $holcimDarkBlue;
+}
+
+/* MEDIA QUERY */
+
+@media screen and (max-width: 990px) {
+    .background-video {
+        height: 100%;
+    }
+
+    .course-about-image {
+        margin-left: 0;
+    }
+
+    .course-info header.course-profile .intro-inner-wrapper .intro .main-cta {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .course-info header.course-profile .intro-inner-wrapper .intro .main-cta strong {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .about-footer-section {
+        width: 100%;
+        justify-content: center;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .about-footer {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .course-about-banner-title.hyphenated {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .course-info .details {
+        margin-right: 2%;
+        width: 100%;
+        margin-left: 2%;
+        text-align: center;
+    }
+}
+
+@media (min-width: 768px) {
+
+    .container,
+    section.outside-app,
+    .view-profile .profile-self .wrapper-profile-field-account-privacy .u-field-account_privacy,
+    .view-profile .wrapper-profile-sections,
+    .view-profile .badge-set-display {
+        margin: 0 auto;
+        padding: 40px;
+        max-width: 1180px;
+        min-width: 760px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .home>header .home-banner-info {
+        height: 70vh;
+        top: 0;
+    }
+}
+
+@media (max-width: 344px) {
+    .home>header .home-banner-info {
+        height: 95vh;
+        top: 0;
+    }
+}
+
+@media (max-width: 375px) {
+
+    .buttons-container {
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-height: 667px) {
+    .home>header .home-banner-info {
+        padding-top: 10rem;
+        top: 0;
+    }
+}
+
+// Delete blank space in zoom-out mode
+
+.content-wrapper {
+    max-width: 100% !important;
+    margin: 0;
+    background: $holcimWhite;
+    padding: 0;
+}
+
+// Filters Select
+
+.find-courses .search-facets.phone-menu {
+    border-radius: 10px;
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: row;
+    padding-top: 2%;
+    margin: 0 15%;
+    justify-content: space-between;
+    gap: 6%;
+}
+
+.title-search {
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    padding-bottom: 1rem;
+}
+
+/* Contenedor personalizado para el select */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    gap: 2%;
+    background: $holcimWhite;
+}
+
+.custom-select {
+    width: 100%;
+    height: 38px;
+    border-bottom: 1px solid !important;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    -webkit-appearance: none;
+    /* iOS / Safari */
+    -moz-appearance: none;
+    /* Firefox */
+    appearance: none;
+    /* Estándar */
+    border-radius: 0;
+    /* Quita esquinas curvas */
+    background-color: transparent;
+    padding-right: 1.5rem;
+    /* Deja espacio para el ícono si usás uno */
+    background-image: none;
+    /* Evita íconos nativos */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><polyline points='1,1 5,5 9,1' fill='none' stroke='%23333' stroke-width='1.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 10px 6px;
+}
+
+@media (max-width: 620px) {
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .filter-section-discovery {
+        flex-direction: column !important;
+    }
+
+    .title-search {
+        padding: 1%;
+        padding-top: 1.5rem;
+    }
+
+    .courses-container,
+    .filters-discovery,
+    .filter-section {
+        margin: 0 6%
+    }
+}
+
+.filters-discover {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+    font-size: 2.3rem;
+    margin: 0 15%;
+    text-transform: uppercase;
+}
+
+// Discovery
+
+.wrapper-search-context {
+    display: contents;
+}
+
+.courses-container-discovery {
+    background: $holcimWhite;
+    position: relative;
+    padding: 6% 15% !important;
+    margin: 0;
+    width: auto;
+    margin-top: 4rem;
+}
+
+.courses-filters-discovery {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    padding-top: 2rem;
+    padding-top: 6rem;
+    margin: 3% 15%;
+}
+
+.filter-section-discovery {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 6%;
+    margin: 2% 15%;
+}
+
+.filters-discovery {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+    font-size: 3rem;
+    margin: 0 15%;
+    text-transform: uppercase;
+}
+
+.find-courses {
+    background: $holcimWhite;
+}
+
+.find-courses .discovery-input {
+    width: 100%;
+    height: 38px;
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    border: none;
+    border-bottom: 1px solid !important;
+    box-shadow: none;
+}
+
+.find-courses .discovery-submit {
+    right: 0;
+    position: absolute;
+    top: 0;
+    height: 90px;
+    padding: 0px;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    text-shadow: none;
+    border: none;
+}
+
+.find-courses .discovery-submit:hover,
+.find-courses .discovery-submit:focus {
+    background: transparent !important;
+}
+
+.searching {
+    color: $holcimDarkBlue !important;
+    width: 25px;
+    height: 25px;
+}
+
+input[type="submit"]:active:not(:disabled),
+input[type="submit"]:focus:not(:disabled),
+input[type="button"]:active:not(:disabled),
+input[type="button"]:focus:not(:disabled),
+button:active:not(:disabled),
+button:focus:not(:disabled),
+.button:active:not(:disabled),
+.button:focus:not(:disabled) {
+    box-shadow: none;
+}
+
+.custom-select:focus {
+    outline: none;
+}
+
+#no-courses-message {
+    display: flex;
+    text-align: center;
+    font-size: 1.2em;
+    color: $holcimDarkBlue;
+    width: 100%;
+    height: 50vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+}
+
+.courses-container .courses .courses-listing .courses-listing-item {
+    margin: 30px 20px 30px 20px;
+    max-height: 360px;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.courses-container .courses .course {
+    border: none;
+    background-color: $holcimBackground;
+    box-shadow: none;
+    margin: 0;
+}
+
+.course-image {
+    width: 100%;
+    height: 195px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0;
+}
+
+.course-image img {
+    width: 100%;
+    height: 195px;
+    // object-fit: cover;
+    border-radius: 0;
+}
+
+.courses-listing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.1rem;
+    padding: 0;
+    margin: 0 7% !important;
+}
+
+.courses-container .courses .course .course-info {
+    height: 155px;
+    font-family: "Holcim";
+}
+
+.courses-container .courses .course .course-info .course-organization {
+    text-align: center;
+}
+
+.courses-container .courses .course .course-info .course-code {
+    line-height: 1;
+    padding: 15px;
+    text-align: center;
+    color: $holcimBrightBlue;
+    font-family: "Holcim";
+    font-weight: 700;
+}
+
+.course-name {
+    height: 155px;
+    padding: 0;
+    margin: 0;
+}
+
+.courses-container .courses .course .course-info .course-title {
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+    text-align: center;
+    line-height: 23.68px;
+    margin: 1rem;
+    height: auto;
+    padding: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: calc(23.68px * 4);
+}
+
+.course-level {
+    font-family: 'Holcim';
+    font-weight: 700;
+    color: $holcimWhite;
+    font-size: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    text-transform: uppercase;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.level-basic {
+    background-color: $holcimBrightGreen;
+    padding: 2px 5px 0px;
+}
+
+.level-intermediate {
+    background-color: $holcimDarkBlue;
+    padding: 2px 5px 0px;
+}
+
+.level-advanced {
+    background-color: indianred;
+    padding: 2px 5px 0px;
+}
+
+.courses-container .courses .course .course-image .cover-image {
+    height: 195px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.courses-container .courses .course .course-image .cover-image img {
+    width: 100%;
+    height: 195px;
+}
+
+.courses-container .courses .course .course-image .cover-image::before {
+    height: 195px;
+    border-radius: none;
+}
+
+.courses-container .courses .course .course-image .cover-image .learn-more {
+    top: 72px;
+}
+
+.courses-listing {
+    margin: 0 7% !important;
+}
+
+.courses-listing-item {
+    width: 100%;
+    margin: 0 3.3% !important;
+    width: 19%;
+}
+
+@media (max-width: 1440px) {
+    .courses-listing {
+        margin: 0 7% !important;
+    }
+
+    .courses-listing-item {
+        float: left;
+        display: block;
+        margin: 0% 1% 1% 1% !important;
+        width: 25%;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 979px) {
+
+    .courses-listing {
+        margin: 0 !important;
+
+    }
+
+    .courses-listing-item {
+        width: 33%;
+    }
+}
+
+@media screen and (min-width: 541px) and (max-width: 768px) {
+
+    .courses-listing {
+        margin: 0 !important;
+    }
+
+    .courses-listing-item {
+        width: 70%;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .courses-listing-item {
+        width: 90%;
+    }
+}
+
+// Pagination //
+.pagination-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-top: 2rem;
+}
+
+.pagination {
+    display: inline-block;
+    width: auto;
+}
+
+.pagination-buttons {
+    display: flex;
+    width: 250px;
+    height: 30px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    position: relative;
+    background-color: transparent;
+}
+
+.pagination-btn {
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: none;
+    color: $holcimDarkBlue;
+    font-size: 16px;
+    padding: 5px 9px 0px 9px;
+    border: none;
+    cursor: pointer;
+    margin: 0px 5px;
+}
+
+.pagination-btn:hover,
+.pagination-btn:hover:not(:disabled) {
+    background: transparent;
+}
+
+.pagination-btn.active {
+    border: 1px solid;
+    border-radius: 0;
+}
+
+// Footer //
+.wrapper-footer footer#footer-openedx .copyright {
+    display: none;
+}
+
+.wrapper-footer footer#footer-openedx .wrapper-logo a img {
+    height: 50px;
+}
+
+.legal ul {
+    display: flex;
+    margin-top: 1rem;
+    gap: 1rem;
+}
+
+.legal ul li {
+    font-size: 12px;
+    color: $holcimWhite;
+    line-height: normal;
+    display: flex;
+    justify-content: flex-start;
+    font-family: "Holcim";
+    text-align: left;
+    gap: 0.3rem;
+}
+
+.legal ul li a {
+    color: $holcimWhite !important;
+    display: flex;
+    justify-content: flex-start;
+    font-family: "Holcim";
+}
+
+.legal ul li,
+.legal ul li[class^="nav-legal-"] a {
+    color: $holcimWhite !important;
+}
+
+.wrapper-footer footer#footer-openedx a:hover,
+.wrapper-footer footer#footer-openedx a:focus,
+.wrapper-footer footer#footer-openedx a:active {
+    border-bottom: none;
+}
+
+.wrapper-footer footer#footer-openedx .wrapper-logo {
+    margin: 0;
+}
+
+.wrapper-footer {
+    background: $holcimDarkBlue;
+    height: auto;
+    padding: 10% 15% 5%;
+}
+
+.container-logos-footer {
+    display: flex;
+    justify-content: space-around;
+}
+
+.container-info-footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper-footer footer#footer-openedx .footer-about-openedx {
+    margin-right: 13%;
+}
+
+.colophon-right {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    margin: 0;
+    gap: 5rem;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    width: max-content;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    height: auto;
+    flex-direction: column;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    color: $holcimWhite !important;
+    display: flex;
+    justify-content: flex-start;
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.nav-colophon ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nav-colophon a,
+.social-icons-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-transform: uppercase;
+    color: $holcimWhite !important;
+    font-family: "Holcim" !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+}
+
+.legal-container {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 1rem;
+}
+
+.link-holcim {
+    font-size: 12px !important;
+    color: $holcimWhite !important;
+    line-height: normal;
+    font-family: "Holcim" !important;
+}
+
+.link-holcim2 {
+    display: none !important;
+    font-size: 12px !important;
+    color: $holcimWhite !important;
+    line-height: normal;
+    font-family: "Holcim" !important;
+}
+
+.link-holcim2 img {
+    width: 16px;
+    height: 16px !important;
+}
+
+@media screen and (max-width: 930px) {
+    .container-logos-footer {
+        display: flex;
+        justify-content: space-around;
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .colophon-right {
+        gap: 2rem;
+        width: auto;
+    }
+
+    .link-holcim {
+        display: none;
+    }
+
+    .link-holcim2 {
+        display: block !important;
+        margin-top: 1rem;
+        text-align: center;
+        align-self: center;
+    }
+
+    nav.legal ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav.legal li {
+        flex: 0 1 auto;
+        width: auto;
+        order: 1;
+    }
+
+    nav.legal li.copyright-item {
+        order: 2;
+        width: 100%;
+        margin-top: 1rem;
+        justify-content: center;
+    }
+
+    .legal-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .nav-colophon a,
+    .social-icons-link {
+        justify-content: center;
+    }
+}
+
+
+// --- // 
+
+.titles-sections {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: $holcimDarkBlue;
+    line-height: 1.5;
+    font-size: 3rem;
+    text-transform: uppercase;
+}
+
+// Levels Section //
+
+.levels-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0% 15% 3%;
+    height: auto;
+    position: relative;
+}
+
+.levels-content p {
+    color: $holcimDarkBlue;
+    font-size: 1.25rem;
+    margin-top: 1rem;
+    line-height: 1.5;
+}
+
+.levels-footer {
+    display: flex;
+    justify-content: center;
+    background: $holcimWhite;
+    text-align: center;
+    position: relative;
+    margin-top: 3%;
+}
+
+.levels-footer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    padding: 10px;
+    align-items: center;
+}
+
+.levels-footer-title {
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    color: $holcimDarkBlue;
+    text-transform: uppercase;
+}
+
+.levels-footer-description {
+    color: $holcimDarkBlue;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 990px) {
+    .levels-content {
+        align-items: center;
+        padding: 0% 6% 3%;
+        text-align: center;
+    }
+
+    #levels .line {
+        display: none;
+    }
+}
+
+// Experts Section //
+.experts-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: $holcimBackground;
+    padding: 3% 15%;
+    height: auto;
+    position: relative;
+    align-items: center;
+}
+
+.experts-title {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.carousel-controls {
+    position: absolute;
+    right: 14%;
+    display: flex;
+    gap: 10px;
+    top: 75px;
+    z-index: 100;
+}
+
+[id] {
+    scroll-margin-top: 78px;
+}
+
+.arrow-scroll,
+.prevBtn,
+.nextBtn {
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none;
+    width: 30px;
+    height: 30px;
+    color: $holcimBrightBlue;
+    box-shadow: none;
+    padding: 0px 0px;
+    cursor: pointer;
+    text-shadow: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.arrow-scroll:hover,
+.prevBtn:hover,
+.nextBtn:hover {
+    background-color: $holcimBrightBlue !important;
+}
+
+.arrow-scroll img,
+.prevBtn img,
+.nextBtn img {
+    transition: filter 0.3s ease-in-out;
+}
+
+.arrow-scroll:hover img,
+.prevBtn:hover img,
+.nextBtn:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.rounded-img {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    padding: 10%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.expert-item {
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: inherit;
+}
+
+.expert-info {
+    width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.expert-item-more {
+    display: flex;
+    justify-content: center;
+    font-size: 25px;
+    font-family: 'Holcim';
+    font-weight: 700;
+    width: 60%;
+    line-height: normal;
+    color: $holcimDarkBlue;
+    padding: 25% 35%;
+    text-align: center;
+}
+
+.name-expert {
+    line-height: normal;
+    font-size: 16px;
+    font-family: "Holcim";
+    font-weight: 700;
+    color: $holcimDarkBlue;
+}
+
+.area {
+    line-height: normal;
+    font-size: 13px;
+    font-family: "Holcim";
+    color: $holcimDarkBlue;
+    padding: 4px 0 4px 0;
+}
+
+.topic {
+    font-size: 13px;
+    font-family: "Holcim";
+    color: $holcimDarkBlue;
+}
+
+.topic a {
+    color: $holcimBrightBlue !important;
+}
+
+#container {
+    height: 70vh;
+    display: grid;
+    place-items: center;
+}
+
+#slider-container {
+    // height: 50vh;
+    width: 68vw;
+    max-width: 1400px;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+#slider-container #slider {
+    display: flex;
+    width: 1000%;
+    height: 100%;
+    transition: all .5s;
+}
+
+#slider-container #slider .slide {
+    height: 100%;
+    margin: 10px;
+    display: grid;
+    place-items: center;
+    min-width: 200px;
+    flex: 0 0 auto;
+    width: calc(100% / 4);
+}
+
+@media (max-width: 990px) {
+    .carousel-controls {
+        top: 92%;
+        gap: 5rem !important;
+        justify-content: center;
+        right: 0%;
+        width: 100%;
+        display: flex;
+        margin-top: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+.carousel-controls-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .rounded-img {
+        padding: 5%;
+    }
+
+    .expert-item-more {
+        padding: 20%;
+    }
+}
+
+@media only screen and (min-width: 1100px) {
+    #slider-container #slider .slide {
+        width: calc(2.5% - 20px);
+    }
+}
+
+@media only screen and (max-width: 1100px) {
+    #slider-container #slider .slide {
+        width: calc(3.3333333% - 20px);
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    #slider-container #slider .slide {
+        width: calc(5% - 20px);
+    }
+}
+
+@media only screen and (max-width: 550px) {
+    #slider-container #slider .slide {
+        width: calc(10% - 20px);
+    }
+}
+
+#slider {
+    display: flex;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    transition: margin-left 0.5s ease;
+    width: 100%;
+}
+
+// Certification Section //
+
+#certification {
+    margin: 3% 15%;
+}
+
+.certification-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.certificate-title {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem;
+}
+
+.certification-content p {
+    padding-top: 0.5rem;
+    line-height: 1.6;
+    color: $holcimDarkBlue;
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.certifications {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.line-grey {
+    background-color: grey;
+    width: 3px;
+    height: auto;
+}
+
+.certification-1,
+.certification-2 {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 50%;
+}
+
+.certification-text-1,
+.certification-text-2 {
+    font-family: "Holcim";
+    color: $holcimDarkBlue;
+    line-height: 1.6;
+    text-align: center;
+    font-size: 1.2rem;
+    width: 100%;
+}
+
+.cpd-logo-banner {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.cpd-logo {
+    width: 17rem;
+}
+
+.certificate-image-position {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.certificate-image {
+    width: 25rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .certifications {
+        flex-direction: column;
+    }
+
+    .certification-1,
+    .certification-2 {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: auto;
+        gap: 3rem;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+    }
+
+    .certification-content p {
+        width: auto;
+        text-align: center;
+    }
+
+    .certification-text-1,
+    .certification-text-2 {
+        width: auto;
+    }
+
+    .cpd-logo-banner,
+    .certificate-image-position {
+        width: 70%;
+        justify-content: center;
+    }
+
+    .cpd-logo {
+        width: 12rem;
+    }
+
+    .certificate-image {
+        width: 20rem;
+    }
+}
+
+// Testimonies Section //
+
+#testimonies {
+    margin: 3% 15%;
+}
+
+.titles-sections-testimonies {
+    font-family: 'Holcim-Headline';
+    font-weight: 900;
+    color: $holcimWhite;
+    line-height: 1.5;
+    font-size: 3rem;
+    margin: 1rem 3rem;
+    text-transform: uppercase;
+}
+
+.testimonies-content {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0 40px 0;
+    background: $holcimDarkBlue;
+}
+
+.testimonies {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 0 3rem;
+    gap: 5rem;
+    line-height: 1.7;
+    justify-content: center;
+}
+
+.testimonie {
+    color: $holcimWhite;
+    font-family: "Holcim";
+    font-weight: 700;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.img-quote {
+    width: 8rem;
+    float: left;
+    margin: 4px 10px 0 0;
+}
+
+.quote-text {
+    width: calc(100% - 60px);
+    overflow: hidden;
+}
+
+.testimonie p {
+    font-family: "Holcim";
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: $holcimWhite;
+    width: 100%;
+}
+
+.testimonie-prof {
+    font-family: "Holcim" !important;
+    font-style: italic !important;
+    font-size: 1rem !important;
+    margin-top: 3px;
+}
+
+.line-white {
+    background-color: $holcimBrightBlue;
+    width: 3px;
+    height: auto;
+}
+
+.author-info {
+    width: 50%;
+    clear: both;
+    margin-top: 10px;
+}
+
+.author-info p {
+    font-size: 12px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .testimonies {
+        width: auto;
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    .line-white {
+        width: auto;
+        height: 1px;
+    }
+
+    .author-info {
+        width: 100%;
+        text-align: center
+    }
+}
+
+// Fonts
+@import "fonts";

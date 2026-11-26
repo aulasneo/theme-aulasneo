@@ -1,0 +1,34 @@
+$static-path: '..' !default;
+
+// Add an image as banner
+
+$homepage-bg-image: url('#{$static-path}/images/banner.png');
+
+
+$primary : #226EB5;
+$secondary: #cdcdcd;
+
+$brand: #55BB57;
+$success: #178253;
+$info: #D9BB1E;
+$danger: #C32D3A;
+$warning: #FFD900;
+$light: #E1DDDB;
+$dark: #273F2F;
+$accent-a: #00BBF9;
+$accent-b: #FFEE88;
+
+
+$font-family-sans-serif: Open Sans !default;
+$font-family-title: Open Sans;
+
+$monospace: Open Sans !default;
+$serif: Open Sans !default;
+
+// newer variables/standards
+$f-serif: Open Sans !default;
+$f-monospace: Open Sans !default;
+
+
+// Initialize the Open edX Bootstrap theme
+@import 'edx-bootstrap/sass/open-edx/theme';

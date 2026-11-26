@@ -1,0 +1,127 @@
+<%page expression_filter="h"/>
+<%! from django.utils.translation import gettext as _ %>
+<%inherit file="../main.html" />
+<%namespace name='static' file='../static_content.html'/>
+
+<%block name="pagetitle">${_("About")}</%block>
+
+<main id="main" aria-label="Content" tabindex="-1">
+
+    <div class="banner-container-help-center">
+        <img id="banner-image" class="banner-help" src="${static.url('images/ABOUT-HOLCIM.jpg')}" />
+        <div class="banner-help-info">
+            <h2 class="banner-about-title">${_("ABOUT HOLCIM SUSTAINABLE CONSTRUCTION ACADEMY")}</h2>
+        </div>
+    </div>
+
+    <section class="about-page">
+        <div class="about-header">
+            <div class="about-content-text">
+                <p>${_("At Holcim, we’re on a mission to decarbonize building, and enable circular, low-carbon, energy-efficient, and regenerative buildings and cities. We’re doing this by partnering with like-minded organizations like the Canary Wharf Group. We also need to share knowledge and best practices across the entire value chain to accelerate the shift to sustainable construction.")}</p>
+                <br>
+                <p>${_("That’s why we’re launching the Holcim Sustainable Construction Academy, which we developed with like-minded experts: academics from ETH Zurich and University of Cambridge, and leading experts from pioneering companies like Canary Wharf Group, Arup and Ramboll. It’s a one-stop-shop learning journey on sustainable construction – from design and materials to new technologies and circularity – for architects, engineers, developers and urban planners. And it’s more than just a learning portal – it’s a movement to accelerate the shift to more sustainable and regenerative building.")}</p>
+            </div>
+
+            <div class="about-content-image">
+                <img id="about-image" class="about-image" src="${static.url('images/ABOUT-HOLCIM2.jpg')}" />
+            </div>
+        </div>
+
+        <div class="title-about">${_("FREQUENTLY ASKED QUESTIONS")}</div>
+
+        <div class="carousel-container">
+
+            <button class="arrow-carrousel left" onclick="prevSlide()">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACq0lEQVR4nM1XyW4TQRBtaaq83EgOQeIChJ/gws6F9Sv4AeAPQAKR7c6JRQSkIC7gOK5yooEoiTjkAwgIDrkipsoyBzg1qradzbE9Y08kntTSuGemX3fNq1dl5/57bGyXC5TcQtIZIJlH1k82wjXpdFRr3HSxL+XGV6zrJJC8RNbfyPILWBeQdRZI7toI16xvkTWxZ4D1eZHk9PCMVV9E1jlk+Qus76OaXHKxh57Pxx4ikstIUrF3LDK2RjbS5eZxZFkHli+wlJzLumfg5AKQfEWWNUfNidSkwPoDSWoulmNuWFR0DFkYSL8PJg/hlfUWaZ+wpkXswcjDyRd8oedz9k0tvCOd9CAqOgYkW6b8Q++bEpHlTxBRzgBKzpvgiit65pCbljLyYdAiUb1xw216zEqOJItA+mL/7MZ22XJw0Glb6aWN9Erds2GWK0ja3GcyBU5umzn0ExSSPDZS4MZZNww2PZrJhIjtLqrT5j49SVlnkVSHJm0DSN8h61TntwOWN71UhyyP8iA1tK12fneCNAaSezsTnXmWh8jqkeUzsj7NNuTOwfWA5b5xpSF+cKTEQPI6mHqvUI8iqm6DepVeXKQzOYrryc6EFXEklX7GkEs6kUpEjWu7k7EvWXJbPU1jIGX+eSIrb1TXq10GYjA7syI+aAFrf7IXeGdaqQLrs64bxSU5FYrEgFMPg6guF0ORqOvk4btqNXJbVspyY63pOLB82yeqHo3AmhXvXBqBlqCWkXW1byMQQM0Ja1cC+Sgnr+m4kaZrfTqg5oSd3MJu38dlhOmkHd7V7CW06otmLCY4K+JWT/s2AJseWykjS+Ed+6YDw9sH1hKFVAsNvSZt95nb09DPhTlSsTy1lCmtJCddboh9yYq41VPzWyT9aCNcs05F3Lie61+Yo8I/4/g5+1QxRfMAAAAASUVORK5CYII=" alt="circled-right-2">
+            </button>
+
+            <div class="carousel-content carrousel-active">
+                <h2 class="title-carrousel ">${_("What are the fees for these courses?")}</h2>
+                <p class="text-carrousel">${_("All courses on the Holcim Sustainable Construction are free of charge. Simply register and enroll in any courses you choose.")}</p>
+            </div>
+            
+            <div class="carousel-content carrousel">
+                <h2 class="title-carrousel ">${_("What is the right order to take these courses?")}</h2>
+                <p class="text-carrousel">${_("The courses are meant to be modular, with varying levels of difficulty aimed at learners with different backgrounds. You may first look into the Basic-level courses for an introduction to sustainable construction topics, or you may begin with the more specialized and Intermediate-level topic of \"Designing with Concrete\". It's up to you and your self-assessment of your knowledge level.")}</p>
+            </div>
+            
+            <div class="carousel-content carrousel">
+                <h2 class="title-carrousel">${_("What happens if I fail to gain a certificate for a course?")}</h2>
+                <p class="text-carrousel">${_("If you fail to get a minimum grade of 80% in any course, you may request for a reset through this <a href=\"https://holcimacademy.com/contact\">contact form</a>. Please state your username and the topics that you would like to reset in your message.") | n}</p>
+            </div>
+            
+            <div class="carousel-content carrousel">
+                <h2 class="title-carrousel ">${_("How do I sign up for a Holcim Academy course?")}</h2>
+                <p class="text-carrousel">${_("Visit our course catalog to explore the range of courses that we offer and click on any link to view the course info page. You’ll see all the important details about the course, and have the opportunity to enroll. In order to enroll in courses on <a href=\"https://holcimacademy.com\">http://holcimacademy.com</a> you’ll need to register and create an account. Once you select Enroll Now, you can begin your learning journey.") | n}</p>
+            </div>
+            <div class="carousel-content">
+                <h2 class="title-carrousel ">${_("How can I earn a certificate?")}</h2>
+                <p class="text-carrousel">${_("To earn a verified certificate, you must complete and pass the course with a grade that is equal to or above the minimum of 80%. This certificate will be delivered digitally through your Learner Dashboard on the platform. You may either share this on LinkedIn as a certificate credential, on Twitter and Facebook as a post, or you may grab a screenshot of the certificate and share it on any of your preferred social media platforms.")}</p>
+            </div>
+            <div class="carousel-content">
+                <h2 class="title-carrousel ">${_("I have gone through an entire Holcim Academy course. How can I give my feedback?")}</h2>
+                <p class="text-carrousel">${_("Please fill up <a href=\"https://forms.gle/1FvWiLjJUA6a9PFS7\">this form</a> to give your feedback and help us improve on the Academy.") | n}</p>
+            </div>
+            <div class="carousel-content">
+                <h2 class="title-carrousel ">${_("Where can I get help for an issue with my Holcim Academy account or course experience?")}</h2>
+                <p class="text-carrousel">${_("You may contact us through this <a href=\"https://holcimacademy.com/contact\">contact form.</a>") | n}</p>
+            </div>
+
+            <button class="arrow-carrousel right" onclick="nextSlide()">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACoklEQVR4nM1Xu24TURBdae947Y6kMAUFED6BhoY3Dc+vgA8A/gAqYmJqKh4iIAXRgLE9Y0cLkRNR5AMICIrUsDMrU0C1aK4jsLH36Y3Eka60ujt3j2fumYcd57/H1m6tgsFVQLlvkFeB5L0u+4zScLvhFcePqqXxeT1ZMshPgeQHEH83JGtAsmKQb+qyzyQvgSRQG0Py2EM+WpyxHXlA0gTiX4bktdvls44fmVh7PzIu8jlAbukZjYx+Ix9pf3gQiDcN8UfTCU7m/c2GgtMG+RMQDxwc1jOTGpKvgNx1fD7gFEVLFoCYDMqXdHIbXt4ckSaENSv8yCi59XwtqsTa6Z1qeOfy9F+0ZMEg76jyZ75XJQLxTyuikmEwOKWC89bl2IyXmjL8JvdX25Gn+Z1mBshvDcqTyd2t3ZrmYBFva/1vh4Ak1GtKsnOJzwPKcKLIVCi4psWhqKAA5bgtICgPYo22I1AbtxdeHj/Y0OrjzAFD4QlAEVs44mxQXgHJ8tghfhGruiKex4QdRqV2dfyAb5BvTRvyDSB5mG/xByCJgPjOlMfEt5UrC/H1OYjvphIb5OdJd1NiqJuG+Nn+iItkJUVc9/5saBMHFFbJ72s6obCL4cW/m35U1eTWfpqbFYf1TAWkJxemCohCy5k28dzE2xFMFIUYAHHbkDyaeuF1+IhtEkW8ToHb4zO2SfRkafavGg1yO9rKSmPtyqIh/jwhqphBYKDNu5RBYCSoPpBsJA4CFjis67hiyefxvCuLSppt9JlQKg807Ho/Tk6oTvbCu5GddDzsKA0VnDZx7aeJeW7VrSnDHXtG7zQ1vAnQkcimmh3oJdirPs2xgb5p91BY81RTproeHHZKgx9VNV+1n2q9BZR3uuwzybJL4aVS/8LsF34DOuc6Aq8U/akAAAAASUVORK5CYII=" alt="circled-right-2">
+            </button>
+
+            <div class="carousel-indicators">
+                <span class="indicator active" onclick="goToSlide(0)"></span>
+                <span class="indicator" onclick="goToSlide(1)"></span>
+                <span class="indicator" onclick="goToSlide(2)"></span>
+                <span class="indicator" onclick="goToSlide(3)"></span>
+                <span class="indicator" onclick="goToSlide(4)"></span>
+                <span class="indicator" onclick="goToSlide(5)"></span>
+                <span class="indicator" onclick="goToSlide(6)"></span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.carousel-content');
+    const indicatorsContainer = document.querySelector('.carousel-indicators');
+
+    indicatorsContainer.innerHTML = '';
+
+    slides.forEach((_, index) => {
+        const span = document.createElement('span');
+        span.classList.add('indicator');
+        if (index === 0) span.classList.add('active');
+        span.onclick = () => goToSlide(index);
+        indicatorsContainer.appendChild(span);
+    });
+
+    const indicators = document.querySelectorAll('.indicator');
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('carrousel-active', i === index);
+        });
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    function goToSlide(index) {
+        currentIndex = index;
+        showSlide(currentIndex);
+    }
+</script>
