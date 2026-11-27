@@ -1,0 +1,6 @@
+// Initialize the Open edX Bootstrap theme
+@import 'edx-bootstrap/sass/open-edx/theme';
+
+$static-path: '..' !default;
+$homepage-bg-image: url('#{$static-path}/images/banner.jpg');// Aulasneo none !default;
+
